@@ -1,0 +1,10 @@
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md, 8px);
+  width: 100%;
+  max-width: 40rem;
+  margin: 0 auto;
+  position: relative;
+  padding-bottom: 2.5rem;
+}

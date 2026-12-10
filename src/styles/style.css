@@ -1,0 +1,39 @@
+:root {
+  --bg-page: #f8fafc;
+  --text-main: #0f172a;
+  --text-muted: #64748b;
+  --accent: #2563eb;
+  --border-color: #e2e8f0;
+  --error: #dc2626;
+
+  --loader-track: #d1d5db;
+  --loader-accent: #2563eb;
+
+  --space-xs: 0.4rem;
+  --space-sm: 0.8rem;
+  --space-md: 1.6rem;
+  --space-lg: 2.4rem;
+  --space-xl: 3.2rem;
+
+  --radius-sm: 0.4rem;
+  --radius-md: 0.8rem;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: Roboto, sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.5;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+  text-align: center;
+}
+
+#root {
+  max-width: 80vw;
+  margin: 0 auto;
+  padding: var(--space-lg) var(--space-md);
+}
