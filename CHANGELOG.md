@@ -47,3 +47,11 @@
 - **Decision & justification:** Student chose to correct the log so reviewers see accurate state names and component wiring without confusion.
 - **Concepts explained:** Keeping decision log truthful and consistent with code.
 - **TODO:** None for this entry.
+
+## 2026-12-11 — Extract search logic into `useCitySearch` hook
+
+- **Did:** Moved search fetch lifecycle (`useEffect`, `AbortController`, `cities`, `isLoading`, `error`, `clearError`) from `App.tsx` into new custom hook `src/hooks/useCitySearch.ts`. `App.tsx` now only calls the hook and composes components. `searchParams` (`query` + `unit`) remains local state in `App`.
+- **Options considered:** Keep `useEffect` in `App.tsx` vs extract to custom hook `useCitySearch`. Reading: `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Student chose custom hook `useCitySearch` to isolate request logic and AbortController from markup, keeping `App.tsx` compact within oxlint line limit and responsible only for component composition.
+- **Concepts explained:** Custom hook boundary, state colocation, component composition vs data fetching.
+- **TODO:** Run `pnpm lint` and type check on `useCitySearch.ts`; verify `App.tsx` line count under oxlint limit.
