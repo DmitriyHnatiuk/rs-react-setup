@@ -1,19 +1,9 @@
-import type { CityDataType } from '../../types/weather';
+import type { ReactNode } from 'react';
 import style from './style.module.css';
 
 type PropsType = {
-  city: CityDataType;
+  children?: ReactNode;
 };
-export function CityItem({ city }: PropsType) {
-  return (
-    <li className={style.city}>
-      <p>
-        Country: <span>{city.country ?? '___'}</span>
-      </p>
-
-      <p>
-        City: <span>{city.name}</span>
-      </p>
-    </li>
-  );
+export function CityItem({ children }: PropsType) {
+  return <li className={style.city}>{children}</li>;
 }

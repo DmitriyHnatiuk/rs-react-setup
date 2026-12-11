@@ -55,3 +55,11 @@
 - **Decision & justification:** Student chose custom hook `useCitySearch` to isolate request logic and AbortController from markup, keeping `App.tsx` compact within oxlint line limit and responsible only for component composition.
 - **Concepts explained:** Custom hook boundary, state colocation, component composition vs data fetching.
 - **TODO:** Run `pnpm lint` and type check on `useCitySearch.ts`; verify `App.tsx` line count under oxlint limit.
+
+## 2026-12-11 — Extract weather logic into `useWeather` custom hook
+
+- **Did:** Decided to extract all weather fetch logic (query assembly with DIVIDER, AbortController, getWeather call, loading/error state) from `WeatherBoard` into new custom hook `src/hooks/useWeather.ts`. `WeatherBoard` will only compose components and call the hook with `lat`, `lon`, `unit`.
+- **Options considered:** Keep all fetch logic inside `WeatherBoard` vs extract to custom hook `useWeather`. Reading: `docs/hooks.md` → Custom Hooks.
+- **Decision & justification:** Student chose custom hook `useWeather` to follow the same pattern as `useCitySearch` — separating UI from request logic — not only to avoid oxlint 50-line limit but to keep components responsible solely for composition while hooks own data fetching and lifecycle.
+- **Concepts explained:** Custom hook boundary, component composition vs data fetching, consistent pattern across search and weather features.
+- **TODO:** Create `src/hooks/useWeather.ts`; refactor `WeatherBoard` to use it; run `pnpm lint` and `pnpm exec tsc --noEmit` to verify limits.

@@ -10,16 +10,19 @@ import SearchBar from './components/SearchBar/SearchBar';
 import Toast from './components/Toast/Toast';
 import { WeatherBoard } from './components/WeatherBoard/WeatherBoard';
 import { useCitySearch } from './hooks/useCitySearch';
+import type { UnitsType } from './types/weather';
+
+type SearchParamsType = { query: string; unit: UnitsType };
 
 export function App() {
-  const [searchParams, setSearchParams] = useState({ query: '', unit: 'metric' });
+  const [searchParams, setSearchParams] = useState<SearchParamsType>({ query: '', unit: 'metric' });
   const { cities, isLoading, error, clearError } = useCitySearch(searchParams.query);
 
   return (
     <>
       <Header />
       <SearchBar isLoading={isLoading} onSearch={setSearchParams} />
-      <WeatherBoard cities={cities}>
+      <WeatherBoard cities={cities} unit={searchParams.unit}>
         <Toast isOpen={Boolean(error)} onClose={clearError}>
           <ErrorBanner message={error as string} />
         </Toast>

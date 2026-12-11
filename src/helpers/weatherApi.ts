@@ -1,4 +1,4 @@
-import type { UnitsType } from '../types/weather';
+import type { UnitsType, WeatherDataType, WeatherResponseType } from '../types/weather';
 import { apiClient } from './apiClient';
 import { GEO_URL, WEATHER_URL } from './variables';
 
@@ -13,10 +13,23 @@ export function searchLocations({ query, signal }: ParamsType) {
   return apiClient({ endpoint, signal });
 }
 
+export function mapWeatherResponse(data: WeatherResponseType): WeatherDataType {
+  if (!data.current) {
+    throw new Error('Missing current weather data in response.');
+  }
+
+  return {
+    temperature: data.current.temperature_2m,
+    temperatureUnit: data.current_units?.temperature_2m ?? '°C',
+    weatherCode: data.current.weather_code,
+    fetchedAt: data.current.time,
+  };
+}
+
 type WeatherParamsType = {
-  lat: number;
-  lon: number;
-  tempUnit?: UnitsType;
+  lat: string;
+  lon: string;
+  tempUnit: UnitsType;
   signal: AbortSignal;
 };
 
@@ -25,14 +38,15 @@ const units = {
   imperial: 'fahrenheit',
 } as const;
 
-export function getWeather({ lat, lon, tempUnit, signal }: WeatherParamsType) {
+export async function getWeather({ lat, lon, tempUnit, signal }: WeatherParamsType) {
   const params = new URLSearchParams({
     latitude: String(lat),
     longitude: String(lon),
-    current: 'current=temperature_2,weather_code',
-    ...(tempUnit ? { temperature_units: units[tempUnit] } : {}),
+    current: 'temperature_2m,weather_code',
+    temperature_units: units[tempUnit],
   });
   const endpoint = `${WEATHER_URL}?${params}`;
 
-  return apiClient({ endpoint, signal });
+  const data = await apiClient({ endpoint, signal });
+  return mapWeatherResponse(data);
 }

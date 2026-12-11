@@ -5,14 +5,24 @@ import style from './style.module.css';
 
 type PropsType = {
   list: CityDataType[] | null;
+  onSelect: (c: CityDataType) => void;
 };
 
-export default function CityList({ list }: PropsType) {
+export default function CityList({ list, onSelect }: PropsType) {
   if (list === null) return;
   return list.length > 0 ? (
     <ul className={style.cityList}>
       {list.map((el) => (
-        <CityItem city={el} key={el.id} />
+        <CityItem key={el.id}>
+          <button onClick={() => onSelect(el)}>
+            <p>
+              Country: <span>{el.country ?? '___'}</span>
+            </p>
+            <p>
+              City: <span>{el.name}</span>
+            </p>
+          </button>
+        </CityItem>
       ))}
     </ul>
   ) : (
