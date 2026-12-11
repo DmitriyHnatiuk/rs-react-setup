@@ -1,20 +1,55 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
+import './styles/reset.css';
+import './styles/style.css';
+
+import { useEffect, useState } from 'react';
+import CityList from './components/CityList/CityList';
+import ErrorBanner from './components/ErrorBanner/ErrorBanner';
+import Header from './components/Header/Header';
+import Loader from './components/Loader/Loader';
+import SearchBar from './components/SearchBar/SearchBar';
+
+import { searchLocations } from './helpers/weatherApi';
+import type { CityDataType } from './types/weather';
+
 export function App() {
+  const [query, setQuery] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [error, setSearchError] = useState('');
+  const [result, setResults] = useState<CityDataType[]>([]);
+
+  useEffect(() => {
+    if (!query.trim()) return;
+    const controller = new AbortController();
+
+    async function load() {
+      setIsLoading(true);
+      setSearchError('');
+      try {
+        const data = await searchLocations({
+          query,
+          signal: controller.signal,
+        });
+        setResults(data.results ?? []);
+      } catch (e) {
+        if ((e as Error).name !== 'AbortError') {
+          setSearchError((e as Error).message || 'Failed to fetch locations');
+        }
+      } finally {
+        setIsLoading(false);
+      }
+    }
+
+    load();
+    return () => controller.abort();
+  }, [query]);
+
   return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <>
+      <Header />
+      <SearchBar isLoading={isLoading} onSearch={(q) => setQuery(q)} />
+      <CityList list={result} />
+      <ErrorBanner message={error} />
+      {isLoading && <Loader />}
+    </>
   );
 }

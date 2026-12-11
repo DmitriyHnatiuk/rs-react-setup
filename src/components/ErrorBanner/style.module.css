@@ -1,0 +1,21 @@
+.errorBanner {
+  display: flex;
+  gap: var(--space-sm);
+  font-size: 1.4rem;
+  color: var(--danger);
+  background-color: var(--surface-bg);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-md);
+  color: var(--error);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  align-items: end;
+}
+
+.errorText {
+  line-height: 1.4;
+  font-size: 1.4rem;
+}

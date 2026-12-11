@@ -1,0 +1,46 @@
+.cityList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 70rem;
+  margin: 0 auto;
+  padding: 0 1rem;
+  list-style: none;
+}
+
+.city {
+  padding: 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  text-align: center;
+}
+
+.city p {
+  margin: 0 0 0.4rem;
+  font-size: 1.4rem;
+  overflow-wrap: anywhere;
+}
+
+.city span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.notFound {
+  font-weight: 1.4rem;
+  font-weight: 400;
+  color: var(--error);
+}
+
+@media (max-width: 56rem) {
+  .cityList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 32rem) {
+  .cityList {
+    grid-template-columns: 1fr;
+  }
+}

@@ -15,3 +15,11 @@
 - **Decision & justification:** Student chose decomposed components and centralized types to keep concerns separated and make each piece testable from the start.
 - **Concepts explained:** Controlled form input, CSS modules for component-scoped styles, TypeScript type modeling from `TASK.md`.
 - **TODO:** Wire up API client and search effect in `App.tsx`; connect `savedLocationsReducer`; add weather card and saved locations list.
+
+## 2026-12-11 — API client, city list, loader, and error banner
+
+- **Did:** Added `apiClient` with `AbortSignal` support and `response.ok` handling; `searchLocations` for geocoding by city name and `getWeather` for weather by coordinates; `CityList` component with empty-state handling (`City not found. Please check the spelling.`); `ErrorBanner` and `Loader` components; updated `App.tsx` to wire search flow through `CityList`, `ErrorBanner`, and `Loader` instead of inline list.
+- **Options considered:** Inline fetch logic in `App` vs. dedicated API helper; inline `<ul>` in `App` vs. separate `CityList` component; manual abort handling vs. relying on React cleanup.
+- **Decision & justification:** Student chose dedicated `apiClient`/`weatherApi` helpers and separated `CityList` to keep concerns separated and make each piece testable; implemented `AbortController` in `useEffect` with cleanup on unmount to prevent state updates after component unmount and avoid race conditions between rapid search requests.
+- **Concepts explained:** AbortController cleanup in `useEffect` return function, preventing memory leaks and stale responses when component unmounts before fetch completes, conditional rendering for empty states, CSS modules for component-scoped styles.
+- **TODO:** Add weather card component; connect `savedLocationsReducer` to UI; add save/remove/refresh actions for saved locations; commit `src/reducers/` separately.
