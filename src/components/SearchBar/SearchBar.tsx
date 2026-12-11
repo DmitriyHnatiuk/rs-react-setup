@@ -10,18 +10,18 @@ import UnitSwitch from './UnitSwitch/UnitSwitch';
 
 type PropsType = {
   isLoading: boolean;
-  onSearch: (s: string, units: UnitsType) => void;
+  onSearch: ({ query, unit }: { query: string; unit: UnitsType }) => void;
 };
 
 export default function SearchBar({ isLoading, onSearch }: PropsType) {
   const [search, setSearch] = useState('');
   const [error, setError] = useState('');
-  const [units, setUnits] = useState<UnitsType>('metric');
+  const [unit, setUnit] = useState<UnitsType>('metric');
 
   function handleSubmit(e: SubmitEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!search.trim()) return setError('Please enter a city name...');
-    onSearch(search, units);
+    onSearch({ query: search, unit });
   }
 
   function handlerChange(e: ChangeEvent<HTMLInputElement>) {
@@ -29,13 +29,13 @@ export default function SearchBar({ isLoading, onSearch }: PropsType) {
     setSearch(e.target.value);
   }
   function handlerUnit(e: ChangeEvent<HTMLInputElement>) {
-    setUnits(e.target.checked ? 'imperial' : 'metric');
+    setUnit(e.target.checked ? 'imperial' : 'metric');
   }
   return (
     <form className={style.searchBar} onSubmit={handleSubmit}>
       <SearchInput search={search} handlerChange={handlerChange} isError={Boolean(error)} />
       <SubmitButton isLoading={isLoading} />
-      <UnitSwitch units={units} handlerUnit={handlerUnit} />
+      <UnitSwitch units={unit} handlerUnit={handlerUnit} />
 
       {error && <ErrorBanner message={error} />}
     </form>

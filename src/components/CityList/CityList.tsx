@@ -4,10 +4,11 @@ import { CityItem } from './CityItem';
 import style from './style.module.css';
 
 type PropsType = {
-  list: CityDataType[];
+  list: CityDataType[] | null;
 };
 
 export default function CityList({ list }: PropsType) {
+  if (list === null) return;
   return list.length > 0 ? (
     <ul className={style.cityList}>
       {list.map((el) => (

@@ -2,54 +2,67 @@ import './styles/reset.css';
 import './styles/style.css';
 
 import { useEffect, useState } from 'react';
-import CityList from './components/CityList/CityList';
 import ErrorBanner from './components/ErrorBanner/ErrorBanner';
 import Header from './components/Header/Header';
 import Loader from './components/Loader/Loader';
 import SearchBar from './components/SearchBar/SearchBar';
 
+import Toast from './components/Toast/Toast';
+import { WeatherBoard } from './components/WeatherBoard/WeatherBoard';
 import { searchLocations } from './helpers/weatherApi';
 import type { CityDataType } from './types/weather';
 
+type SearchStatus = {
+  isLoading: boolean;
+  error: string | null;
+};
+
 export function App() {
-  const [query, setQuery] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setSearchError] = useState('');
-  const [result, setResults] = useState<CityDataType[]>([]);
+  const [searchParams, setSearchParams] = useState({ query: '', unit: 'metric' });
+  const [cities, setCities] = useState<CityDataType[] | null>(null);
+  const [searchStatus, setSearchStatus] = useState<SearchStatus>({
+    isLoading: false,
+    error: null,
+  });
 
   useEffect(() => {
-    if (!query.trim()) return;
+    if (!searchParams.query.trim()) return;
     const controller = new AbortController();
-
     async function load() {
-      setIsLoading(true);
-      setSearchError('');
+      setSearchStatus({ isLoading: true, error: null });
       try {
         const data = await searchLocations({
-          query,
+          query: searchParams.query,
           signal: controller.signal,
         });
-        setResults(data.results ?? []);
+        setCities(data.results ?? []);
       } catch (e) {
         if ((e as Error).name !== 'AbortError') {
-          setSearchError((e as Error).message || 'Failed to fetch locations');
+          setSearchStatus((s) => ({
+            ...s,
+            error: (e as Error).message || 'Failed to fetch locations',
+          }));
         }
       } finally {
-        setIsLoading(false);
+        setSearchStatus((s) => ({ ...s, isLoading: false }));
       }
     }
-
     load();
     return () => controller.abort();
-  }, [query]);
-
+  }, [searchParams.query]);
   return (
     <>
       <Header />
-      <SearchBar isLoading={isLoading} onSearch={(q) => setQuery(q)} />
-      <CityList list={result} />
-      <ErrorBanner message={error} />
-      {isLoading && <Loader />}
+      <SearchBar isLoading={searchStatus.isLoading} onSearch={setSearchParams} />
+      <WeatherBoard cities={cities}>
+        <Toast
+          isOpen={Boolean(searchStatus.error)}
+          onClose={() => setSearchStatus((s) => ({ ...s, error: null }))}
+        >
+          <ErrorBanner message={searchStatus.error as string} />
+        </Toast>
+        {searchStatus.isLoading && <Loader />}
+      </WeatherBoard>
     </>
   );
 }
