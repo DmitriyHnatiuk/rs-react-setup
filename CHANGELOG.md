@@ -87,3 +87,11 @@
 - **Decision & justification:** Student chose nested boundary around `Header` to isolate header errors from the rest of the page; outer boundary still catches errors in `SearchBar` and `WeatherBoard`; separate `WeatherCard` for single responsibility and easier testing; `CODE_LABELS` in `variables.ts` as shared helper.
 - **Concepts explained:** Error Boundary isolation, nested boundaries, render-phase error catching, test trigger button, presentational component pattern, weather code mapping.
 - **TODO:** Saved locations list with add/remove/refetch buttons; wire `useReducer` with `savedLocationsReducer`; `useLocalStorage` persistence; unit tests.
+
+## 2026-12-11 — Reusable Button component and flexible WeatherCard
+
+- **Did:** Created `src/components/Button/Button.tsx` — reusable button component with variants (`primary`, `secondary`, `danger`, `ghost`) and CSS modules. Updated `WeatherCard` to accept `children` prop rendered in an `.actions` footer block (flex row, centered, wraps on small screens), allowing parent components to pass arbitrary action buttons (Save, Remove, Refetch) via composition.
+- **Options considered:** Hardcode buttons inside `WeatherCard` vs accept `children` for composition; create separate button components per use case vs single reusable `Button` with variants.
+- **Decision & justification:** Student chose reusable `Button` with variants to keep consistent styling across the app; `WeatherCard` accepts `children` for flexibility so any action buttons can be injected without changing the card component itself.
+- **Concepts explained:** Component composition via children, reusable UI primitives, variant-based styling, CSS modules for scoped styles.
+- **TODO:** Wire SavedLocations into WeatherBoard; connect savedLocationsReducer; implement useLocalStorage; add unit tests.

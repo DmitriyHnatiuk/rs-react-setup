@@ -1,28 +1,17 @@
-import { CODE_LABELS } from '../../../helpers/variables';
+import type { ReactNode } from 'react';
+
+import { formatDateTime, getWeatherInfo } from '../../../helpers/helpers';
 import type { CityDataType, WeatherDataType } from '../../../types/weather';
+
 import styles from './style.module.css';
 
 type PropsType = {
   city: CityDataType;
   weather: WeatherDataType;
+  children?: ReactNode;
 };
 
-function getWeatherInfo(code: number) {
-  return CODE_LABELS[code] ?? { label: `Code ${code}`, icon: '🌡️' };
-}
-
-function formatDateTime(isoString: string) {
-  const date = new Date(isoString);
-
-  return date.toLocaleString(undefined, {
-    day: '2-digit',
-    month: 'short',
-    hour: '2-digit',
-    minute: '2-digit',
-  });
-}
-
-export default function WeatherCard({ city, weather }: PropsType) {
+export default function WeatherCard({ city, weather, children = null }: PropsType) {
   const { fetchedAt, temperature, temperatureUnit, weatherCode } = weather;
   const { label, icon } = getWeatherInfo(weatherCode);
   const roundedTemp = Math.round(Number(temperature));
@@ -47,6 +36,7 @@ export default function WeatherCard({ city, weather }: PropsType) {
           <span className={styles.condition}>{label}</span>
         </div>
       </div>
+      {children && <div className={styles.actions}>{children}</div>}
     </div>
   );
 }
