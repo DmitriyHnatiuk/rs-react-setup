@@ -71,3 +71,19 @@
 - **Decision & justification:** Student chose separate `WeatherCard` presentational component for single responsibility and easier testing; `CODE_LABELS` in `variables.ts` as a shared helper; `formatDateTime` inside `WeatherCard` for now.
 - **Concepts explained:** Presentational component pattern, single responsibility, weather code mapping, date formatting with `toLocaleString`.
 - **TODO:** Wire `WeatherCard` error/loading states through `WeatherBoard`; implement `ErrorBoundary`; add unit tests.
+
+## 2026-12-11 — Error Boundary: single boundary around whole App
+
+- **Did:** Decided to place one Error Boundary around the entire `App` component tree, rather than multiple local boundaries or a boundary only around `WeatherBoard`.
+- **Options considered:** Single boundary around whole `App` vs boundary around part of the tree (e.g. only `WeatherBoard`) vs multiple boundaries for different subtrees. Reading: `docs/README.md` → Error Boundaries link; `docs/TASK.md` → Feature 7.
+- **Decision & justification:** Student chose a single boundary around the whole `App` because `SearchBar` and `WeatherBoard` share state and are tightly coupled; if the shared state or render at the seam between search and board fails, a local boundary in one block would leave the other block in an inconsistent state.
+- **Concepts explained:** Error Boundary as the only allowed class component, `componentDidCatch` / `getDerivedStateFromError`, fallback UI, test trigger button, error logging.
+- **TODO:** Create `src/components/ErrorBoundary/ErrorBoundary.tsx`; wrap `App` in Error Boundary; add test trigger button; add unit tests.
+
+## 2026-12-11 — Error Boundary, Error Trigger, WeatherCard integration
+
+- **Did:** Implemented `ErrorBoundary` class component with fallback UI, reset button, and `console.error` logging; created `ErrorTrigger` component to demonstrate boundary behavior; placed `ErrorTrigger` inside `Header`; wrapped `Header` in its own nested `ErrorBoundary` inside the outer App-level boundary so header errors isolate to that subtree while the rest of the page stays functional; created `WeatherCard` presentational component rendering city, temperature, weather code label + emoji, and formatted `fetchedAt`; added `CODE_LABELS` dictionary in `src/helpers/variables.ts`; integrated `useWeather` hook into `WeatherBoard` replacing inline fetch logic; updated `App.tsx` to wrap everything in outer `ErrorBoundary`.
+- **Options considered:** Single boundary around whole `App` vs nested boundary around `Header` vs no boundary around `Header`; inline weather rendering in `WeatherBoard` vs separate `WeatherCard` component; dictionary inside component vs separate helper file.
+- **Decision & justification:** Student chose nested boundary around `Header` to isolate header errors from the rest of the page; outer boundary still catches errors in `SearchBar` and `WeatherBoard`; separate `WeatherCard` for single responsibility and easier testing; `CODE_LABELS` in `variables.ts` as shared helper.
+- **Concepts explained:** Error Boundary isolation, nested boundaries, render-phase error catching, test trigger button, presentational component pattern, weather code mapping.
+- **TODO:** Saved locations list with add/remove/refetch buttons; wire `useReducer` with `savedLocationsReducer`; `useLocalStorage` persistence; unit tests.

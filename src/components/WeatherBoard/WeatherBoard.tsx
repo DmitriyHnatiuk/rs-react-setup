@@ -6,14 +6,14 @@ import CityList from '../CityList/CityList';
 import ErrorBanner from '../ErrorBanner/ErrorBanner';
 import Loader from '../Loader/Loader';
 import Toast from '../Toast/Toast';
-import { WeatherCard } from './WeatherCard/WeatherCard';
+import WeatherCard from './WeatherCard/WeatherCard';
 
 type PropsType = {
   cities: CityDataType[] | null;
   unit: UnitsType;
   children?: ReactNode;
 };
-export function WeatherBoard({ cities, unit, children }: PropsType) {
+export default function WeatherBoard({ cities, unit, children }: PropsType) {
   const [selectedCity, setSelectedCity] = useState<CityDataType | null>(null);
   const [query, setQuery] = useState('');
   const { isLoading, error, weather, clearError } = useWeather({ query, unit });

@@ -22,7 +22,7 @@ function formatDateTime(isoString: string) {
   });
 }
 
-export function WeatherCard({ city, weather }: PropsType) {
+export default function WeatherCard({ city, weather }: PropsType) {
   const { fetchedAt, temperature, temperatureUnit, weatherCode } = weather;
   const { label, icon } = getWeatherInfo(weatherCode);
   const roundedTemp = Math.round(Number(temperature));

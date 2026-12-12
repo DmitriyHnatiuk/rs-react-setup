@@ -2,14 +2,16 @@ import './styles/reset.css';
 import './styles/style.css';
 
 import { useState } from 'react';
+import { useCitySearch } from './hooks/useCitySearch';
+
 import ErrorBanner from './components/ErrorBanner/ErrorBanner';
+import ErrorBoundary from './components/ErrorBoundary/ErrorBoundary';
 import Header from './components/Header/Header';
 import Loader from './components/Loader/Loader';
 import SearchBar from './components/SearchBar/SearchBar';
-
 import Toast from './components/Toast/Toast';
-import { WeatherBoard } from './components/WeatherBoard/WeatherBoard';
-import { useCitySearch } from './hooks/useCitySearch';
+import WeatherBoard from './components/WeatherBoard/WeatherBoard';
+
 import type { UnitsType } from './types/weather';
 
 type SearchParamsType = { query: string; unit: UnitsType };
@@ -19,8 +21,10 @@ export function App() {
   const { cities, isLoading, error, clearError } = useCitySearch(searchParams.query);
 
   return (
-    <>
-      <Header />
+    <ErrorBoundary>
+      <ErrorBoundary>
+        <Header />
+      </ErrorBoundary>
       <SearchBar isLoading={isLoading} onSearch={setSearchParams} />
       <WeatherBoard cities={cities} unit={searchParams.unit}>
         <Toast isOpen={Boolean(error)} onClose={clearError}>
@@ -28,6 +32,6 @@ export function App() {
         </Toast>
         {isLoading && <Loader />}
       </WeatherBoard>
-    </>
+    </ErrorBoundary>
   );
 }
