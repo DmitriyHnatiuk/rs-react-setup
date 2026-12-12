@@ -1,4 +1,6 @@
 import { Component, type ErrorInfo, type ReactNode } from 'react';
+import { Button } from '../Button/Button';
+
 import styles from './style.module.css';
 
 type PropsType = {
@@ -34,9 +36,7 @@ export default class ErrorBoundary extends Component<PropsType, StateType> {
         <div className={styles.errorBoundary}>
           <h2>Something went wrong</h2>
           <p>{this.state.error?.message ?? 'Unexpected rendering error.'}</p>
-          <button type="button" onClick={this.resetError}>
-            Try again
-          </button>
+          <Button onClick={this.resetError}>Try again</Button>
         </div>
       );
     }

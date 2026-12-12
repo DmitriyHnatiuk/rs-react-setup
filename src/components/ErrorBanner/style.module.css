@@ -1,5 +1,6 @@
 .errorBanner {
   display: flex;
+  align-items: center;
   gap: var(--space-sm);
   font-size: 1.4rem;
   color: var(--danger);

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Button } from '../Button/Button';
 import styles from './style.module.css';
 
 type ToastProps = {
@@ -13,9 +14,9 @@ export default function Toast({ isOpen, onClose, children }: ToastProps) {
   return (
     <div className={styles.toast}>
       <div className={styles.content}>{children}</div>
-      <button type="button" className={styles.closeButton} onClick={onClose}>
+      <Button className={styles.closeButton} onClick={onClose}>
         &times;
-      </button>
+      </Button>
     </div>
   );
 }

@@ -3,9 +3,9 @@ import style from './style.module.css';
 import { useState, type ChangeEvent, type SubmitEvent } from 'react';
 import type { UnitsType } from '../../types/weather';
 
+import { Button } from '../Button/Button';
 import ErrorBanner from '../ErrorBanner/ErrorBanner';
 import SearchInput from './SearchInput/SearchInput';
-import SubmitButton from './SubmitButton/SubmitButton';
 import UnitSwitch from './UnitSwitch/UnitSwitch';
 
 type PropsType = {
@@ -34,7 +34,7 @@ export default function SearchBar({ isLoading, onSearch }: PropsType) {
   return (
     <form className={style.searchBar} onSubmit={handleSubmit}>
       <SearchInput search={search} handlerChange={handlerChange} isError={Boolean(error)} />
-      <SubmitButton isLoading={isLoading} />
+      <Button disabled={isLoading}>Search</Button>
       <UnitSwitch units={unit} handlerUnit={handlerUnit} />
 
       {error && <ErrorBanner message={error} isAbsolute />}

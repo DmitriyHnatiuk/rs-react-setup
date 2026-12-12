@@ -1,3 +1,4 @@
+import { Button } from '../Button/Button';
 import style from './style.module.css';
 
 type PropsType = {
@@ -11,9 +12,9 @@ export default function ErrorBanner({ message, onClose, isAbsolute }: PropsType)
     <div className={`${style.errorBanner} ${isAbsolute ? style.positionAbsolute : ' '}`}>
       <span className={style.errorText}>{message}</span>
       {onClose ? (
-        <button type="button" onClick={onClose}>
+        <Button variant="ghost" type="button" onClick={onClose}>
           &times;
-        </button>
+        </Button>
       ) : (
         ''
       )}

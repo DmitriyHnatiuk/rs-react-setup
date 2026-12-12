@@ -88,10 +88,10 @@
 - **Concepts explained:** Error Boundary isolation, nested boundaries, render-phase error catching, test trigger button, presentational component pattern, weather code mapping.
 - **TODO:** Saved locations list with add/remove/refetch buttons; wire `useReducer` with `savedLocationsReducer`; `useLocalStorage` persistence; unit tests.
 
-## 2026-12-11 — Reusable Button component and flexible WeatherCard
+## 2026-12-11 — Refactor: reusable Button component across project
 
-- **Did:** Created `src/components/Button/Button.tsx` — reusable button component with variants (`primary`, `secondary`, `danger`, `ghost`) and CSS modules. Updated `WeatherCard` to accept `children` prop rendered in an `.actions` footer block (flex row, centered, wraps on small screens), allowing parent components to pass arbitrary action buttons (Save, Remove, Refetch) via composition.
-- **Options considered:** Hardcode buttons inside `WeatherCard` vs accept `children` for composition; create separate button components per use case vs single reusable `Button` with variants.
-- **Decision & justification:** Student chose reusable `Button` with variants to keep consistent styling across the app; `WeatherCard` accepts `children` for flexibility so any action buttons can be injected without changing the card component itself.
-- **Concepts explained:** Component composition via children, reusable UI primitives, variant-based styling, CSS modules for scoped styles.
+- **Did:** Created `src/components/Button/Button.tsx` — reusable button component with variants (`primary`, `secondary`, `danger`, `ghost`) and CSS modules. Replaced inline button usages across components (`SearchBar`, `ErrorBanner`, `WeatherCard`) with the unified `Button`, passing `variant`, `disabled`, and `onClick` props. `WeatherCard` keeps accepting `children` in its `.actions` footer so any action buttons can be injected via composition.
+- **Options considered:** Keep inline `<button>` elements in each component vs extract a single reusable `Button`; separate button components per use case vs one component with variants; hardcode actions inside `WeatherCard` vs composition via `children`.
+- **Decision & justification:** Student chose a single reusable `Button` with variants for consistent styling across the app; `WeatherCard` accepts `children` for flexibility so any action buttons can be injected without changing the card itself.
+- **Concepts explained:** Component composition via children, reusable UI primitives, variant-based styling, CSS modules for scoped styles, prop drilling avoided through composition.
 - **TODO:** Wire SavedLocations into WeatherBoard; connect savedLocationsReducer; implement useLocalStorage; add unit tests.

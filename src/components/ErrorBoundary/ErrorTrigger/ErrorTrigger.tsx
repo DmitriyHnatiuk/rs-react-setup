@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import styles from './style.module.css';
+import { Button } from '../../Button/Button';
 
 export default function ErrorTrigger() {
   const [shouldThrow, setShouldThrow] = useState(false);
@@ -13,8 +13,8 @@ export default function ErrorTrigger() {
   }
 
   return (
-    <button type="button" className={styles.triggerButton} onClick={handleTrigger}>
+    <Button variant="danger" onClick={handleTrigger}>
       Trigger error
-    </button>
+    </Button>
   );
 }

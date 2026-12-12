@@ -4,25 +4,15 @@
   border-radius: var(--radius-sm);
   background-color: var(--error-bg);
   color: var(--error-text);
+  margin: 1rem;
+  padding: 1rem;
 }
 
 .errorBoundary h2 {
   margin-top: 0;
-  /* font-size: 2.2rem; */
 }
 
 .errorBoundary p {
   margin: 0.5rem 0 0;
   font-size: 1.3rem;
-}
-
-.errorBoundary button {
-  margin-top: 0.95rem;
-  padding: 0.5rem 1rem;
-  background-color: var(--accent);
-  color: var(--bg-page);
-  border: none;
-  border-radius: 0.2rem;
-  font-size: inherit;
-  cursor: pointer;
 }

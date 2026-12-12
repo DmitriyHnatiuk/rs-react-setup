@@ -1,4 +1,5 @@
 import type { CityDataType } from '../../types/weather';
+import { Button } from '../Button/Button';
 import { CityItem } from './CityItem';
 
 import style from './style.module.css';
@@ -14,14 +15,14 @@ export default function CityList({ list, onSelect }: PropsType) {
     <ul className={style.cityList}>
       {list.map((el) => (
         <CityItem key={el.id}>
-          <button onClick={() => onSelect(el)}>
+          <Button onClick={() => onSelect(el)}>
             <p>
               Country: <span>{el.country ?? '___'}</span>
             </p>
             <p>
               City: <span>{el.name}</span>
             </p>
-          </button>
+          </Button>
         </CityItem>
       ))}
     </ul>

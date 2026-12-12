@@ -15,7 +15,8 @@
 
 .primary {
   background-color: var(--accent);
-  color: var(--text-on-accent);
+  color: var(--bg-page);
+  border: 1px solid var(--accent);
 }
 
 .primary:hover:not(:disabled) {
@@ -33,8 +34,8 @@
 }
 
 .danger {
-  background-color: var(--error-bg);
-  color: var(--error-text);
+  background-color: var(--error);
+  color: var(--bg-page);
 }
 
 .danger:hover:not(:disabled) {
