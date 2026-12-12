@@ -1,3 +1,7 @@
+.loaderWrapper {
+  margin: auto;
+}
+
 .loader {
   display: inline-block;
   width: 20px;

@@ -88,10 +88,10 @@
 - **Concepts explained:** Error Boundary isolation, nested boundaries, render-phase error catching, test trigger button, presentational component pattern, weather code mapping.
 - **TODO:** Saved locations list with add/remove/refetch buttons; wire `useReducer` with `savedLocationsReducer`; `useLocalStorage` persistence; unit tests.
 
-## 2026-12-11 — Refactor: reusable Button component across project
+## 2026-12-11 — Refactor: layout and styles
 
-- **Did:** Created `src/components/Button/Button.tsx` — reusable button component with variants (`primary`, `secondary`, `danger`, `ghost`) and CSS modules. Replaced inline button usages across components (`SearchBar`, `ErrorBanner`, `WeatherCard`) with the unified `Button`, passing `variant`, `disabled`, and `onClick` props. `WeatherCard` keeps accepting `children` in its `.actions` footer so any action buttons can be injected via composition.
-- **Options considered:** Keep inline `<button>` elements in each component vs extract a single reusable `Button`; separate button components per use case vs one component with variants; hardcode actions inside `WeatherCard` vs composition via `children`.
-- **Decision & justification:** Student chose a single reusable `Button` with variants for consistent styling across the app; `WeatherCard` accepts `children` for flexibility so any action buttons can be injected without changing the card itself.
-- **Concepts explained:** Component composition via children, reusable UI primitives, variant-based styling, CSS modules for scoped styles, prop drilling avoided through composition.
+- **Did:** Wrapped `WeatherBoard` content in a flex column container (`flex: 1`) with new `style.module.css`; added `display: flex; flex-direction: column; min-height: 100vh` to global `style.css` so the page stretches full viewport height; adjusted `Header` padding and removed nested `h1` font-size override; wrapped `Loader` spinner in a centered `.loaderWrapper`; changed `SearchBar` submit `Button` to `type="submit"` and added `@media (max-width: 38rem)` rule switching form to `flex-direction: column` on small screens.
+- **Options considered:** Keep inline styles and fragments vs dedicated CSS modules + flex column layout; keep `Button` without `type` vs explicit `type="submit"`; keep single-column desktop layout vs switch to column on mobile via media query.
+- **Decision & justification:** Student chose flex column layout with `min-height: 100vh` to allow pushing saved-locations list to the bottom later; explicit `type="submit"` for correct form behaviour; media query at 38rem for mobile-friendly stacking.
+- **Concepts explained:** Flexbox column layout, viewport-relative sizing, responsive media queries, CSS modules scoping, form submit button semantics.
 - **TODO:** Wire SavedLocations into WeatherBoard; connect savedLocationsReducer; implement useLocalStorage; add unit tests.

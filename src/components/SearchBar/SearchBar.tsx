@@ -34,7 +34,9 @@ export default function SearchBar({ isLoading, onSearch }: PropsType) {
   return (
     <form className={style.searchBar} onSubmit={handleSubmit}>
       <SearchInput search={search} handlerChange={handlerChange} isError={Boolean(error)} />
-      <Button disabled={isLoading}>Search</Button>
+      <Button type="submit" disabled={isLoading}>
+        Search
+      </Button>
       <UnitSwitch units={unit} handlerUnit={handlerUnit} />
 
       {error && <ErrorBanner message={error} isAbsolute />}

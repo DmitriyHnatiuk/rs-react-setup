@@ -1,5 +1,9 @@
 import styles from './style.module.css';
 
 export default function Loader() {
-  return <span className={styles.loader} aria-hidden="true" />;
+  return (
+    <div className={styles.loaderWrapper}>
+      <span className={styles.loader} />
+    </div>
+  );
 }

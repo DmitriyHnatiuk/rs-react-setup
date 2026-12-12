@@ -8,6 +8,8 @@ import Loader from '../Loader/Loader';
 import Toast from '../Toast/Toast';
 import WeatherCard from './WeatherCard/WeatherCard';
 
+import styles from './style.module.css';
+
 type PropsType = {
   cities: CityDataType[] | null;
   unit: UnitsType;
@@ -23,7 +25,7 @@ export default function WeatherBoard({ cities, unit, children }: PropsType) {
     setQuery(`${city.latitude}${DIVIDER}${city.longitude}`);
   }
   return (
-    <>
+    <div className={styles.weatherBoard}>
       {children}
       <CityList list={cities} onSelect={handleSelectCity} />
       {isLoading && <Loader />}
@@ -33,6 +35,6 @@ export default function WeatherBoard({ cities, unit, children }: PropsType) {
       {!isLoading && !error && weather && selectedCity && (
         <WeatherCard city={selectedCity} weather={weather} />
       )}
-    </>
+    </div>
   );
 }
