@@ -37,7 +37,7 @@ export default function SearchBar({ isLoading, onSearch }: PropsType) {
       <SubmitButton isLoading={isLoading} />
       <UnitSwitch units={unit} handlerUnit={handlerUnit} />
 
-      {error && <ErrorBanner message={error} />}
+      {error && <ErrorBanner message={error} isAbsolute />}
     </form>
   );
 }

@@ -1,0 +1,77 @@
+.weatherCard {
+  width: 100%;
+  max-width: 34rem;
+  min-height: 14rem;
+  padding: 2rem 2.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.8rem;
+  margin: 0 auto;
+}
+
+.weatherCardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.cityName {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.country {
+  margin: 0.35rem 0 0;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.updatedAt {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.mainInfo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.icon {
+  font-size: 3.6rem;
+  line-height: 1;
+}
+
+.temperatureBox {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.temperature {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.unit {
+  margin-left: 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.condition {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+}

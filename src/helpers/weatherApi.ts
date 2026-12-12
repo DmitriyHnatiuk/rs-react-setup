@@ -43,7 +43,7 @@ export async function getWeather({ lat, lon, tempUnit, signal }: WeatherParamsTy
     latitude: String(lat),
     longitude: String(lon),
     current: 'temperature_2m,weather_code',
-    temperature_units: units[tempUnit],
+    temperature_unit: units[tempUnit],
   });
   const endpoint = `${WEATHER_URL}?${params}`;
 

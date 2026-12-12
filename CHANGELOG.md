@@ -63,3 +63,11 @@
 - **Decision & justification:** Student chose custom hook `useWeather` to follow the same pattern as `useCitySearch` — separating UI from request logic — not only to avoid oxlint 50-line limit but to keep components responsible solely for composition while hooks own data fetching and lifecycle.
 - **Concepts explained:** Custom hook boundary, component composition vs data fetching, consistent pattern across search and weather features.
 - **TODO:** Create `src/hooks/useWeather.ts`; refactor `WeatherBoard` to use it; run `pnpm lint` and `pnpm exec tsc --noEmit` to verify limits.
+
+## 2026-12-11 — Add WeatherCard component with weather codes and date formatting
+
+- **Did:** Created `src/components/WeatherCard/WeatherCard.tsx` — presentational component receiving `city` and `weather` props, renders city name, temperature, weather code label + emoji, and formatted `fetchedAt`. Added `CODE_LABELS` dictionary in `src/helpers/variables.ts` mapping weather codes to labels and emojis. Added `formatDateTime` helper in `WeatherCard`. Updated `WeatherBoard` to render `WeatherCard` instead of inline `div`. Updated `ErrorBanner` with optional `onClose` and `isAbsolute` props.
+- **Options considered:** Inline weather rendering in `WeatherBoard` vs separate `WeatherCard` component; dictionary inside component vs separate helper file; inline date formatting vs helper function.
+- **Decision & justification:** Student chose separate `WeatherCard` presentational component for single responsibility and easier testing; `CODE_LABELS` in `variables.ts` as a shared helper; `formatDateTime` inside `WeatherCard` for now.
+- **Concepts explained:** Presentational component pattern, single responsibility, weather code mapping, date formatting with `toLocaleString`.
+- **TODO:** Wire `WeatherCard` error/loading states through `WeatherBoard`; implement `ErrorBoundary`; add unit tests.

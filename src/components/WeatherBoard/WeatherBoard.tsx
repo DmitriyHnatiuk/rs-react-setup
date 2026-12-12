@@ -6,6 +6,7 @@ import CityList from '../CityList/CityList';
 import ErrorBanner from '../ErrorBanner/ErrorBanner';
 import Loader from '../Loader/Loader';
 import Toast from '../Toast/Toast';
+import { WeatherCard } from './WeatherCard/WeatherCard';
 
 type PropsType = {
   cities: CityDataType[] | null;
@@ -30,11 +31,7 @@ export function WeatherBoard({ cities, unit, children }: PropsType) {
         <ErrorBanner message={error as string} />
       </Toast>
       {!isLoading && !error && weather && selectedCity && (
-        <div>
-          <h3>{selectedCity.name}</h3>
-          <p>Temperature: {weather.temperature}</p>
-          <p>Weather code: {weather.weatherCode}</p>
-        </div>
+        <WeatherCard city={selectedCity} weather={weather} />
       )}
     </>
   );
