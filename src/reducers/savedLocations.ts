@@ -1,4 +1,3 @@
-import { STORAGE_KEY } from '../helpers/variables';
 import type { SavedLocationType } from '../types/weather';
 
 export const LOCATION_ACTIONS = {
@@ -28,18 +27,6 @@ type ActinHandlersType<S, A extends { type: string }> = {
 };
 
 export const initialSavedLocations: SavedLocationType[] = [];
-
-export function initSavedLocations(initialState: SavedLocationType[]): SavedLocationType[] {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return initialState;
-
-    const parsed: unknown = JSON.parse(raw);
-    return Array.isArray(parsed) ? (parsed as SavedLocationType[]) : initialState;
-  } catch {
-    return initialState;
-  }
-}
 
 const ACTIONS_HANDLERS: ActinHandlersType<SavedLocationType[], SavedLocationAction> = {
   [LOCATION_ACTIONS.ADD]: (state, action) => {

@@ -159,3 +159,19 @@
 - **Decision & justification:** Student deferred adding `useRef`-based AbortController cleanup because the oxlint 50-line limit for `useSavedLocations.ts` would be exceeded; keeping all dispatch logic in one hook was prioritized over splitting into two hooks just for abort handling.
 - **Concepts explained:** Trade-off between code-size limits and request cancellation; `AbortController` created per call but not shared across calls.
 - **TODO:** Revisit if rapid repeated refetch causes stale-response issues; consider splitting hook if line limit allows.
+
+## 2026-12-11 — Kept `readValue` as `useReducer` init (deliberate side effect)
+
+- **Did:** Retained `useReducer(savedLocationsReducer, initialSavedLocations, readValue)` where `readValue` reads from `localStorage` during initialization, despite being technically a side effect.
+- **Options considered:** Move `localStorage` read into `useEffect` with loading flag vs keep `readValue` as init function.
+- **Decision & justification:** Student chose to keep `readValue` as init to avoid an extra render, flashing empty UI, and loading-state boilerplate; stable behavior is prioritized over functional purity of the init function.
+- **Concepts explained:** Trade-off between reducer init purity and UX; `useReducer` third argument `init` executes once on mount.
+- **TODO:** Add unit tests for `useSavedLocations` and `useLocalStorage`; run `pnpm test` to confirm coverage bar ≥80% statements.
+
+## 2026-12-11 — Refetch moved into separate hook with `useEffect` + `AbortController`
+
+- **Did:** Extracted refetch logic from `useSavedLocations` into nested hook `useRefetchLocation(dispatch)`. Refetch now runs through `useEffect` with `AbortController` cleanup on unmount/abort, dispatching `FETCH_START` / `FETCH_SUCCESS` / `FETCH_ERROR` reducer actions. Button in `SavedLocations` is disabled (`location.status === 'loading'`) during refetch, preventing duplicate requests per card.
+- **Options considered:** Keep refetch inline in `useSavedLocations` vs separate hook; separate hook per saved location vs shared hook for all locations; state-trigger vs version counter vs button-disabled guard.
+- **Decision & justification:** Student chose separate nested hook with button-disabled guard because it keeps all dispatch logic in one file under oxlint 50-line limit, `useEffect` + `AbortController` satisfies Feature 6 (cleanup, no state after unmount), and disabling the button per-card prevents duplicate requests without extra state counters.
+- **Concepts explained:** `useEffect` cleanup for aborting stale requests, per-item fetch lifecycle via reducer actions, disabling UI during loading to prevent duplicate submissions.
+- **TODO:** Add unit tests for `useSavedLocations` and `useLocalStorage`; run `pnpm test` to confirm coverage bar ≥80% statements.
