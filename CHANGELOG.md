@@ -175,3 +175,11 @@
 - **Decision & justification:** Student chose separate nested hook with button-disabled guard because it keeps all dispatch logic in one file under oxlint 50-line limit, `useEffect` + `AbortController` satisfies Feature 6 (cleanup, no state after unmount), and disabling the button per-card prevents duplicate requests without extra state counters.
 - **Concepts explained:** `useEffect` cleanup for aborting stale requests, per-item fetch lifecycle via reducer actions, disabling UI during loading to prevent duplicate submissions.
 - **TODO:** Add unit tests for `useSavedLocations` and `useLocalStorage`; run `pnpm test` to confirm coverage bar ≥80% statements.
+
+## 2026-12-11 — Unit tests for `savedLocationsReducer`
+
+- **Did:** Added `src/reducers/savedLocations.test.tsx` covering `ADD`, duplicate prevention, `REMOVE`, `FETCH_START`, `FETCH_ERROR`, `FETCH_SUCCESS`, and `UPDATE` actions. All 4 reducer tests pass.
+- **Options considered:** Test unknown action type vs skip due to TypeScript strictness; test each action in separate `describe` blocks vs single describe.
+- **Decision & justification:** Student skipped unknown-action test because `SavedLocationAction` is a strict union — passing an untyped action would require `as any`/`ts-ignore`, which is prohibited; default state passthrough is covered by reducer logic `handler ? handler(state, action) : state`.
+- **Concepts explained:** Reducer purity, testing pure state transitions without React, TypeScript strict action typing.
+- **TODO:** Write `useSavedLocations.test.ts` with mocked `getWeather`, then re-run coverage.

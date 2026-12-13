@@ -29,7 +29,7 @@ export type CityDataType = {
   latitude: number;
   longitude: number;
   name: string;
-  country: string;
+  country?: string;
   timezone: string;
 };
 
