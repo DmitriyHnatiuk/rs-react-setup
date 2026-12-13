@@ -26,12 +26,11 @@ export function App() {
         <Header />
       </ErrorBoundary>
       <SearchBar isLoading={isLoading} onSearch={setSearchParams} />
-      <WeatherBoard cities={cities} unit={searchParams.unit}>
-        <Toast isOpen={Boolean(error)} onClose={clearError}>
-          <ErrorBanner message={error as string} />
-        </Toast>
-        {isLoading && <Loader />}
-      </WeatherBoard>
+      <Toast isOpen={Boolean(error)} onClose={clearError}>
+        <ErrorBanner message={error as string} />
+      </Toast>
+      <Loader isLoading={isLoading} />
+      <WeatherBoard cities={cities} unit={searchParams.unit} />
     </ErrorBoundary>
   );
 }

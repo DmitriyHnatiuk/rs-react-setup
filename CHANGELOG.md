@@ -95,3 +95,67 @@
 - **Decision & justification:** Student chose flex column layout with `min-height: 100vh` to allow pushing saved-locations list to the bottom later; explicit `type="submit"` for correct form behaviour; media query at 38rem for mobile-friendly stacking.
 - **Concepts explained:** Flexbox column layout, viewport-relative sizing, responsive media queries, CSS modules scoping, form submit button semantics.
 - **TODO:** Wire SavedLocations into WeatherBoard; connect savedLocationsReducer; implement useLocalStorage; add unit tests.
+
+## 2026-12-11 — Plan for Saved Locations (Features 4, 5, 6)
+
+- **Did:** Outlined the architecture for saved locations feature before implementation (no code written yet).
+- **Options considered:** Where to place SavedLocations component; where to put add/remove/refetch buttons; useReducer vs useState for collection; useLocalStorage for persistence.
+- **Decision & justification:** Student decided SavedLocations will live inside WeatherBoard; add/remove/refetch buttons will be in WeatherCard; existing savedLocationsReducer will be reused with possible adjustments; useLocalStorage will persist saved locations so they render on app load even without search.
+- **Concepts explained:** Component colocation, reducer actions for add/remove/refetch, localStorage hydration on mount.
+- **TODO:** Create SavedLocations component; wire add/remove/refetch buttons in WeatherCard; implement useLocalStorage hook; connect reducer to UI; add unit tests.
+
+## 2026-12-11 — initSavedLocations helper for reducer initialization
+
+- **Did:** Decided to extract initialization logic for `savedLocationsReducer` into a separate pure helper function `initSavedLocations()` instead of a static `initialState` object.
+- **Options considered:** Static `initialState` constant in reducer file vs helper function `initSavedLocations()` vs `useReducer` third-argument `init` lazy initializer vs inline `useState` initialization.
+- **Decision & justification:** Student chose pure helper function `initSavedLocations()` so the reducer stays pure (only describes state transitions), while startup/read logic (e.g. localStorage hydration) lives in the separate helper — easy to unit-test in isolation.
+- **Concepts explained:** Reducer purity, separation of concerns between state transitions and initialization, lazy initialization pattern, testability of pure functions.
+- **TODO:** Create `src/helpers/initSavedLocations.ts` or place next to reducer; wire into `useReducer(savedLocationsReducer, undefined, initSavedLocations)` or initial call; implement SavedLocations UI; add unit tests.
+
+## 2026-12-11 — Extract Saved Locations logic into custom hook
+
+- **Did:** Decided to move `useReducer`, `initSavedLocations`, `useEffect` for `localStorage` sync, and `handleSave`/`handleRemove`/`handleRefetch` out of `WeatherBoard` into a dedicated custom hook.
+- **Options considered:** Single `useSavedLocations()` hook owning all saved-location state vs separate `useWeatherRefetch()` hook only for refetch vs keep everything inside `WeatherBoard`. Reading: `docs/hooks.md` → Custom Hooks, `useReducer`.
+- **Decision & justification:** Student chose a single custom hook to shrink `WeatherBoard` below oxlint line limit and isolate saved-location logic so it can be unit-tested without rendering UI.
+- **Concepts explained:** Custom hook boundary, moving stateful logic out of presentational components, keeping `WeatherBoard` focused on composition.
+- **TODO:** Name the hook; decide which params it takes (`unit`?); move `useReducer`/`useEffect`/handlers; update `WeatherBoard` to call the hook; run `pnpm lint`.
+
+## 2026-12-11 — `useLocalStorage` custom hook design
+
+- **Did:** Designed `useLocalStorage(key, initialValue)` hook to replace inline `localStorage.getItem`/`setItem` in saved-locations logic.
+- **Options considered:** Keep inline `localStorage` calls in `WeatherBoard` vs extract reusable `useLocalStorage` vs use a third-party storage library.
+- **Decision & justification:** Student chose `useLocalStorage(key, initialValue)` returning `[value, setValue]` like `useState`; default `initialValue` when storage is empty; silently returns `initialValue` on malformed JSON instead of throwing; hook will be reused inside the saved-locations hook.
+- **Concepts explained:** Custom hook for storage abstraction, `useState`-like API, graceful degradation on corrupted `localStorage` data.
+- **TODO:** Create `src/hooks/useLocalStorage.ts`; implement `[value, setValue]` contract; wire it into saved-locations hook; run `pnpm lint`.
+
+## 2026-12-11 — Implement Saved Locations feature (Features 4, 5, 6)
+
+- **Did:** Created `src/hooks/useLocalStorage.ts` (`[value, setValue]` contract, default `initialValue` on empty, silent fallback on malformed JSON); created `src/hooks/useSavedLocations.ts` owning `useReducer` + `initSavedLocations` + `localStorage` sync via `useLocalStorage`; implemented `addLocation`, `removeLocation`, and `refetchLocation(location)` (reads `unit` from `location.units`, dispatches `FETCH_START` / `FETCH_SUCCESS` / `FETCH_ERROR`, uses `AbortController`); added `country` field to `SavedLocationType`; created `STORAGE_KEY` constant in `src/helpers/variables.ts`; refactored `WeatherBoard` to call `useSavedLocations()` instead of inline `useReducer`/`useEffect`, removed `children` prop from `WeatherBoard`, added `Save` button inside `WeatherCard` via `WeatherCard.children`, rendered `<SavedLocations>` list below weather; updated `Loader` with `isLoading`/`size` props and visibility animation; updated `App.tsx` to render `Toast` and `Loader` as siblings of `WeatherBoard`.
+- **Options considered:** Keep saved-location logic inline in `WeatherBoard` vs extract to `useSavedLocations`; read `unit` from shared prop vs from `location.units` field; write `loading`/`error` statuses to `localStorage` vs reset them before persisting.
+- **Decision & justification:** Student extracted all saved-location logic into `useSavedLocations` to keep `WeatherBoard` under oxlint line limit; `unit` is read from each location's own `units` field so every saved city can be refetched with its original unit; `loading`/`error` statuses are reset before writing to `localStorage` so a reloaded page never shows a stale error or spinner with no recovery UI.
+- **Concepts explained:** Custom hook boundary, reducer actions for per-item fetch lifecycle, `AbortController` cleanup, `localStorage` hydration and persistence, presentational component composition via `children`.
+- **TODO:** Add unit tests for `useSavedLocations` and `useLocalStorage`; run `pnpm test` to confirm coverage bar.
+
+## 2026-12-11 — Loader made flexible and universal
+
+- **Did:** Updated `Loader` component with `isLoading` and `size` props (`sm`, `md`, `lg`), visibility animation via `.visible` class, absolute centering, and `z-index`. Moved `Loader` rendering from inside `WeatherBoard` to `App.tsx` as a sibling of `WeatherBoard` and `Toast`, so it can cover the whole page during any fetch.
+- **Options considered:** Keep `Loader` hardcoded inside `WeatherBoard` vs make it a reusable prop-driven component; keep spinner inline in each fetch state vs centralize in one controllable component.
+- **Decision & justification:** Student made `Loader` flexible with props so it works for both search and saved-locations refetch, and moved it to `App.tsx` to avoid duplicating loader markup across components and reduce redundant renders.
+- **Concepts explained:** Reusable presentational component with variant props, CSS animation for visibility, lifting shared UI to a common parent.
+- **TODO:** None.
+
+## 2026-12-11 — Removed redundant renders and children prop from WeatherBoard
+
+- **Did:** Removed `children?: ReactNode` prop from `WeatherBoard` and removed inline `useReducer`/`useEffect`/`localStorage` from `WeatherBoard`, replacing with `useSavedLocations()` hook call.
+- **Options considered:** Keep `children` composition pattern in `WeatherBoard` vs simplify props; keep saved-location state in `WeatherBoard` vs extract to hook.
+- **Decision & justification:** Student removed `children` to simplify `WeatherBoard` props and reduced re-renders by moving all saved-location state into `useSavedLocations`, so `WeatherBoard` only re-renders when its own props (`cities`, `unit`) change.
+- **Concepts explained:** Component props minimization, lifting state to custom hook to prevent parent re-renders, single-responsibility for `WeatherBoard` as layout wrapper.
+- **TODO:** None.
+
+## 2026-12-11 — AbortController cleanup for refetch deferred (line limit)
+
+- **Did:** `refetchLocation` in `useSavedLocations` creates `AbortController` per call but does not store or reuse it across calls; no `useRef` to cancel in-flight requests on subsequent refetch.
+- **Options considered:** Add `useRef` to track and abort previous `AbortController` on each new `refetchLocation` call vs keep current simple implementation without cancellation.
+- **Decision & justification:** Student deferred adding `useRef`-based AbortController cleanup because the oxlint 50-line limit for `useSavedLocations.ts` would be exceeded; keeping all dispatch logic in one hook was prioritized over splitting into two hooks just for abort handling.
+- **Concepts explained:** Trade-off between code-size limits and request cancellation; `AbortController` created per call but not shared across calls.
+- **TODO:** Revisit if rapid repeated refetch causes stale-response issues; consider splitting hook if line limit allows.

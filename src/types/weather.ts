@@ -36,6 +36,7 @@ export type CityDataType = {
 export type SavedLocationType = {
   id: string;
   name: string;
+  country: string;
   latitude: number;
   longitude: number;
   units: UnitsType;

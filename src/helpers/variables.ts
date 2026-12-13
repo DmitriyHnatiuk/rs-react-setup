@@ -24,3 +24,5 @@ export const CODE_LABELS: Record<number, { label: string; icon: string }> = {
   82: { label: 'Violent showers', icon: '⛈️' },
   95: { label: 'Thunderstorm', icon: '⛈️' },
 };
+
+export const STORAGE_KEY = 'SAVED_WEATHER_LOCATION';

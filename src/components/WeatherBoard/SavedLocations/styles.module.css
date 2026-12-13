@@ -1,0 +1,16 @@
+.savedListWrapper {
+  margin-top: auto;
+  margin-bottom: var(--space-md);
+  min-height: 20rem;
+
+  h2 {
+    margin: 2rem;
+  }
+
+  .savedList {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3rem;
+  }
+}
