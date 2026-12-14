@@ -44,7 +44,7 @@ describe('SavedLocations', () => {
     expect(screen.getByText('Palermo')).toBeInTheDocument();
     expect(screen.getByText('Rome')).toBeInTheDocument();
 
-    expect(screen.getByRole('button', { name: 'Refreshing...' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Loading' })).toBeDisabled();
 
     fireEvent.click(screen.getByRole('button', { name: 'Refetch' }));
 

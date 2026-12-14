@@ -1,13 +1,36 @@
 .errorBanner {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: var(--space-sm);
   font-size: 1.4rem;
-  color: var(--danger);
-  background-color: var(--surface-bg);
-  border: 1px solid var(--danger);
-  border-radius: var(--radius-md);
   color: var(--error);
+}
+
+.default {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-md);
+}
+
+.compact {
+  padding: var(--space-xs) 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+  background: transparent;
+  border-radius: 0;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: var(--space-md);
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(2px);
 }
 
 .positionAbsolute {
@@ -16,10 +39,11 @@
   left: 0;
   right: 0;
   z-index: 10;
-  align-items: end;
+  border-radius: 0;
+  background: transparent;
 }
 
 .errorText {
+  font-size: inherit;
   line-height: 1.4;
-  font-size: 1.4rem;
 }

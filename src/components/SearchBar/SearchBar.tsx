@@ -39,7 +39,7 @@ export default function SearchBar({ isLoading, onSearch }: PropsType) {
       </Button>
       <UnitSwitch units={unit} handlerUnit={handlerUnit} />
 
-      {error && <ErrorBanner message={error} isAbsolute />}
+      <ErrorBanner message={error} isAbsolute variant="compact" />
     </form>
   );
 }

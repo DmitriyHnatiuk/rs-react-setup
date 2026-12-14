@@ -42,10 +42,17 @@
   opacity: 0.9;
 }
 
-.ghost {
+.ghost,
+.conner {
   background-color: transparent;
   color: var(--text);
   border: 1px solid transparent;
+}
+
+.conner {
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 .ghost:hover:not(:disabled) {

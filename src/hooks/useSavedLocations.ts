@@ -1,5 +1,4 @@
 import { useEffect, useReducer, useState } from 'react';
-import { STORAGE_KEY } from '../helpers/variables';
 
 import { getWeather } from '../helpers/weatherApi';
 import {
@@ -52,8 +51,8 @@ function useRefetchLocation(dispatch: React.Dispatch<SavedLocationAction>) {
   return setTargetLocation;
 }
 
-export function useSavedLocations() {
-  const { readValue, writeValue } = useLocalStorage<SavedLocationType[]>(STORAGE_KEY);
+export function useSavedLocations(key: string) {
+  const { readValue, writeValue } = useLocalStorage<SavedLocationType[]>(key);
   const [savedLocations, dispatch] = useReducer(
     savedLocationsReducer,
     initialSavedLocations,

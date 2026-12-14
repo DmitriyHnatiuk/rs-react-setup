@@ -13,26 +13,28 @@ export type UseWeatherReturn = {
 
 type ParamsType = {
   query: string | null;
-  unit: UnitsType;
+  units: UnitsType;
 };
 
-export function useWeather({ query, unit }: ParamsType): UseWeatherReturn {
+export function useWeather({ query, units }: ParamsType): UseWeatherReturn {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [weather, setWeather] = useState<WeatherDataType | null>(null);
 
   useEffect(() => {
     if (!query) return;
+
     const [lat, lon] = query.split(DIVIDER);
     const controller = new AbortController();
     async function load() {
       setIsLoading(true);
       setError(null);
+      setWeather(null);
       try {
         const data = await getWeather({
           lat,
           lon,
-          tempUnit: unit,
+          tempUnit: units,
           signal: controller.signal,
         });
         setWeather(data);
@@ -49,7 +51,7 @@ export function useWeather({ query, unit }: ParamsType): UseWeatherReturn {
     }
     load();
     return () => controller.abort();
-  }, [query, unit]);
+  }, [query, units]);
 
   const clearError = () => setError(null);
 

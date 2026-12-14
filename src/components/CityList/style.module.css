@@ -1,3 +1,10 @@
+.cityListWrapper {
+  display: flex;
+  align-items: center;
+  min-height: 10.6rem;
+  margin-bottom: 2rem;
+}
+
 .cityList {
   display: flex;
   flex-direction: row;
@@ -6,10 +13,10 @@
   overflow-x: auto;
   padding: 0.5rem 2.5rem;
   margin-bottom: 2rem;
+  list-style: none;
 }
 
 .city {
-  list-style: none;
   flex: 0 0 auto;
 
   button {
@@ -43,6 +50,11 @@
       outline-offset: 2px;
     }
   }
+
+  .selected,
+  .selected:hover {
+    box-shadow: inset 0 0 0 2px var(--accent);
+  }
 }
 
 .city p {
@@ -60,6 +72,9 @@
   font-weight: 1.4rem;
   font-weight: 400;
   color: var(--error);
+  width: 100%;
+  margin: 0;
+  padding: 0 2.5rem;
 }
 
 @media (max-width: 56rem) {

@@ -1,5 +1,7 @@
 import type { SavedLocationType, WeatherDataType } from '../../../types/weather';
+
 import { Button } from '../../Button/Button';
+import ErrorBanner from '../../ErrorBanner/ErrorBanner';
 import WeatherCard from '../WeatherCard/WeatherCard';
 
 import styles from './styles.module.css';
@@ -17,7 +19,7 @@ export default function SavedLocations({ locations, onRemove, onRefetch }: Props
       {locations?.length > 0 ? (
         <ul className={styles.savedList}>
           {locations.map((location) => (
-            <li key={location.id}>
+            <li key={location.id} className={styles.savedItem}>
               <WeatherCard
                 city={{
                   id: Number(location.id),
@@ -29,14 +31,23 @@ export default function SavedLocations({ locations, onRemove, onRefetch }: Props
                 }}
                 weather={location.weather as WeatherDataType}
               >
-                <Button onClick={() => onRemove(location.id)}>Remove</Button>
+                <Button variant="danger" onClick={() => onRemove(location.id)}>
+                  Remove
+                </Button>
                 <Button
                   onClick={() => onRefetch(location)}
                   disabled={location.status === 'loading'}
                 >
-                  {location.status === 'loading' ? 'Refreshing...' : 'Refetch'}
+                  {location.status === 'loading' ? 'Loading' : 'Refetch'}
                 </Button>
               </WeatherCard>
+              {location.status === 'error' && (
+                <ErrorBanner
+                  message={location.error ?? 'Failed to update weather'}
+                  variant="overlay"
+                  onClose={() => onRefetch(location)}
+                />
+              )}
             </li>
           ))}
         </ul>

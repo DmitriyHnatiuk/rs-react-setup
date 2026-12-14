@@ -12,5 +12,13 @@
     display: flex;
     flex-wrap: wrap;
     gap: 3rem;
+    position: relative;
+  }
+
+  .savedItem {
+    flex: 0 0 28rem;
+    max-width: 100%;
+    display: flex;
+    position: relative;
   }
 }

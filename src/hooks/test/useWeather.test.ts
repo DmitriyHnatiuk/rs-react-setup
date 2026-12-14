@@ -18,7 +18,7 @@ describe('useWeather', () => {
   beforeEach(() => vi.clearAllMocks());
 
   it('skips fetch when query is null', () => {
-    const { result } = renderHook(() => useWeather({ query: null, unit: 'metric' }));
+    const { result } = renderHook(() => useWeather({ query: null, units: 'metric' }));
 
     expect(getWeather).not.toHaveBeenCalled();
     expect(result.current.weather).toBeNull();
@@ -27,7 +27,7 @@ describe('useWeather', () => {
   it('loads weather by coordinates', async () => {
     vi.mocked(getWeather).mockResolvedValueOnce(sampleWeather);
     const { result } = renderHook(() =>
-      useWeather({ query: `48.2${DIVIDER}16.37`, unit: 'metric' }),
+      useWeather({ query: `48.2${DIVIDER}16.37`, units: 'metric' }),
     );
 
     await waitFor(() => expect(result.current.weather).toEqual(sampleWeather));
@@ -40,7 +40,7 @@ describe('useWeather', () => {
   it('handles error and clears it', async () => {
     vi.mocked(getWeather).mockRejectedValueOnce(new Error('Network error'));
     const { result } = renderHook(() =>
-      useWeather({ query: `48.2${DIVIDER}16.37`, unit: 'metric' }),
+      useWeather({ query: `48.2${DIVIDER}16.37`, units: 'metric' }),
     );
 
     await waitFor(() => expect(result.current.error).toBe('Failed to load weather data.'));

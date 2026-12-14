@@ -1,22 +1,33 @@
 import { Button } from '../Button/Button';
+
 import style from './style.module.css';
 
 type PropsType = {
-  message: string;
+  message: string | null;
   onClose?: () => void;
   isAbsolute?: boolean;
+  variant?: 'default' | 'compact' | 'overlay';
 };
 
-export default function ErrorBanner({ message, onClose, isAbsolute }: PropsType) {
+export default function ErrorBanner({
+  message,
+  onClose,
+  isAbsolute = false,
+  variant = 'default',
+}: PropsType) {
+  if (!message) return null;
+
+  const classNames = `${style.errorBanner} ${style[variant]}${
+    isAbsolute ? ` ${style.positionAbsolute}` : ''
+  }`;
+
   return (
-    <div className={`${style.errorBanner} ${isAbsolute ? style.positionAbsolute : ' '}`}>
+    <div className={classNames}>
       <span className={style.errorText}>{message}</span>
-      {onClose ? (
-        <Button variant="ghost" type="button" onClick={onClose}>
+      {onClose && (
+        <Button variant="conner" onClick={onClose}>
           &times;
         </Button>
-      ) : (
-        ''
       )}
     </div>
   );

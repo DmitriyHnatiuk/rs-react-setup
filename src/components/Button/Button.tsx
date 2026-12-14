@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
 import styles from './style.module.css';
 
-type VariantType = 'primary' | 'secondary' | 'danger' | 'ghost';
+type VariantType = 'primary' | 'secondary' | 'danger' | 'ghost' | 'conner';
 
 type PropsType = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: VariantType;

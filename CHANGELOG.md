@@ -215,3 +215,11 @@
 - **Decision & justification:** Student used `fireEvent` for simplicity and consistency with existing component tests; kept `SearchBar` tests focused on submit/validation flow without testing `UnitSwitch` in isolation (it has its own coverage via other tests if needed).
 - **Concepts explained:** Testing controlled form input and submit handler, asserting user-visible error messages, verifying prop callbacks with `vi.fn()`.
 - **TODO:** Commit all test files + CHANGELOG.md; run `pnpm build` as final sanity check if needed.
+
+## 2026-12-11 — Refactor: layout, ErrorToast component, and UI polish
+
+- **Did:** Moved Loader below WeatherBoard so loading indicator and error messages render under main content instead of between SearchBar and results; extracted `ErrorToast` component combining `Toast` + `ErrorBanner` into a single reusable error-display component; updated `Button` styling (hover states, disabled opacity); added skeleton placeholder markup in `CityList` for layout stability before data arrives; modified `WeatherCard` to show per-card error state for saved locations; refactored `SearchBar` submit handler and `useSavedLocations`/`useWeather` hooks for cleaner error/status handling. Updated affected tests accordingly.
+- **Options considered:** Keep Loader above WeatherBoard vs move below; keep separate `Toast` + `ErrorBanner` vs combine into `ErrorToast`; add skeletons via CSS-only vs markup placeholders.
+- **Decision & justification:** Student moved Loader below WeatherBoard to match visual design where loading states appear under results; combined `Toast`+`ErrorBanner` into `ErrorToast` to reduce prop drilling in `App.tsx`; added skeleton markup in `CityList` to prevent layout shift before city data loads.
+- **Concepts explained:** Component composition vs prop drilling, layout stability with skeleton screens, per-card error display for saved locations.
+- **TODO:** Consider adding tests for `ErrorToast` and per-card error states in WeatherCard if time permits.

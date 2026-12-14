@@ -2,7 +2,6 @@ import { act, renderHook, waitFor } from '@testing-library/react';
 
 import { useSavedLocations } from '../useSavedLocations';
 
-import { STORAGE_KEY } from '../../helpers/variables';
 import { getWeather } from '../../helpers/weatherApi';
 
 vi.mock('../../helpers/weatherApi', () => ({
@@ -25,14 +24,16 @@ const palermo = {
   },
 };
 
+const STORAGE_KEY = 'mock';
+
 const catania = { ...palermo, id: '2525068', name: 'Catania' };
 describe('useSavedLocations', () => {
-  beforeEach(() => {
+  afterEach(() => {
     localStorage.clear();
+    vi.clearAllMocks();
   });
-
   it('adds and removes locations', () => {
-    const { result } = renderHook(() => useSavedLocations());
+    const { result } = renderHook(() => useSavedLocations(STORAGE_KEY));
 
     act(() => {
       result.current.addLocation(palermo);
@@ -54,12 +55,16 @@ describe('useSavedLocations', () => {
 describe('useSavedLocations refetch', () => {
   beforeEach(() => {
     localStorage.setItem(STORAGE_KEY, JSON.stringify([palermo]));
+  });
+
+  afterEach(() => {
+    localStorage.clear();
     vi.clearAllMocks();
   });
 
   it('updates weather on refetch', async () => {
     vi.mocked(getWeather).mockResolvedValueOnce({ ...palermo.weather, temperature: 24 });
-    const { result } = renderHook(() => useSavedLocations());
+    const { result } = renderHook(() => useSavedLocations(STORAGE_KEY));
 
     act(() => {
       result.current.refetchLocation(palermo);
@@ -72,7 +77,7 @@ describe('useSavedLocations refetch', () => {
 
   it('sets error when refetch fails', async () => {
     vi.mocked(getWeather).mockRejectedValueOnce(new Error('Fetch failed'));
-    const { result } = renderHook(() => useSavedLocations());
+    const { result } = renderHook(() => useSavedLocations(STORAGE_KEY));
 
     act(() => {
       result.current.refetchLocation(palermo);

@@ -24,9 +24,9 @@ const mockCities: CityDataType[] = [
 ];
 
 describe('CityList', () => {
-  it('renders nothing when list is null', () => {
+  it('renders div when list is null', () => {
     const { container } = render(<CityList list={null} onSelect={vi.fn()} />);
-    expect(container.firstChild).toBeNull();
+    expect(container.firstChild).toBeVisible();
   });
 
   it('renders empty state message when list is empty', () => {

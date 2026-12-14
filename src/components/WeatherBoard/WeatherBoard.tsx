@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { DIVIDER } from '../../helpers/variables';
+
+import { DIVIDER, STORAGE_KEY } from '../../helpers/variables';
 import { useWeather } from '../../hooks/useWeather';
 import type {
   CityDataType,
@@ -7,20 +8,20 @@ import type {
   UnitsType,
   WeatherDataType,
 } from '../../types/weather';
+
+import { Button } from '../Button/Button';
 import CityList from '../CityList/CityList';
-import ErrorBanner from '../ErrorBanner/ErrorBanner';
+import ErrorToast from '../ErrorBanner/ErrorToast/ErrorToast';
 import Loader from '../Loader/Loader';
-import Toast from '../Toast/Toast';
+import SavedLocations from './SavedLocations/SavedLocations';
 import WeatherCard from './WeatherCard/WeatherCard';
 
 import { useSavedLocations } from '../../hooks/useSavedLocations';
-import { Button } from '../Button/Button';
-import SavedLocations from './SavedLocations/SavedLocations';
 import styles from './style.module.css';
 
 type PropsType = {
   cities: CityDataType[] | null;
-  unit: UnitsType;
+  units: UnitsType;
 };
 
 type CreateSavedLocationParams = {
@@ -46,29 +47,23 @@ function createSavedLocation({
   };
 }
 
-export default function WeatherBoard({ cities, unit }: PropsType) {
+export default function WeatherBoard({ cities, units }: PropsType) {
   const [selectedCity, setSelectedCity] = useState<CityDataType | null>(null);
-  const [query, setQuery] = useState('');
-  const { isLoading, error, weather, clearError } = useWeather({ query, unit });
-  const { savedLocations, addLocation, removeLocation, refetchLocation } = useSavedLocations();
+  const query = selectedCity ? `${selectedCity.latitude}${DIVIDER}${selectedCity.longitude}` : '';
 
-  function handleSelectCity(city: CityDataType) {
-    setSelectedCity(city);
-    setQuery(`${city.latitude}${DIVIDER}${city.longitude}`);
-  }
+  const { isLoading, error, weather, clearError } = useWeather({ query, units });
+  const { savedLocations, addLocation, removeLocation, refetchLocation } =
+    useSavedLocations(STORAGE_KEY);
+
   function handleSave() {
     if (!selectedCity || !weather) return;
-    addLocation(createSavedLocation({ city: selectedCity, units: unit, weather }));
+    addLocation(createSavedLocation({ city: selectedCity, units, weather }));
   }
 
   return (
     <div className={styles.weatherBoard}>
-      <CityList list={cities} onSelect={handleSelectCity} />
-      <Loader isLoading={isLoading} />
-      <Toast isOpen={Boolean(error)} onClose={clearError}>
-        <ErrorBanner message={error as string} />
-      </Toast>
-      {!error && weather && selectedCity && (
+      <CityList list={cities} onSelect={setSelectedCity} selectedId={Number(selectedCity?.id)} />
+      {weather && selectedCity && (
         <WeatherCard city={selectedCity} weather={weather}>
           <Button onClick={handleSave}>Save</Button>
         </WeatherCard>
@@ -78,6 +73,8 @@ export default function WeatherBoard({ cities, unit }: PropsType) {
         onRemove={removeLocation}
         onRefetch={refetchLocation}
       />
+      <Loader isLoading={isLoading} />
+      <ErrorToast error={error} onClose={clearError} />
     </div>
   );
 }
