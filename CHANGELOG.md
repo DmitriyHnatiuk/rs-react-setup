@@ -223,3 +223,11 @@
 - **Decision & justification:** Student moved Loader below WeatherBoard to match visual design where loading states appear under results; combined `Toast`+`ErrorBanner` into `ErrorToast` to reduce prop drilling in `App.tsx`; added skeleton markup in `CityList` to prevent layout shift before city data loads.
 - **Concepts explained:** Component composition vs prop drilling, layout stability with skeleton screens, per-card error display for saved locations.
 - **TODO:** Consider adding tests for `ErrorToast` and per-card error states in WeatherCard if time permits.
+
+## 2026-12-11 — Wrapper component and WeatherBoard refactor
+
+- **Did:** Created `Wrapper` component (`children` + optional `className`) for layout composition; refactored `WeatherBoard` to wrap weather content in `Wrapper`, moved `Loader` and `ErrorToast` below saved locations list so they render at the bottom of the board; `useSavedLocations` now accepts `STORAGE_KEY` argument; `CityList` receives `selectedId` prop for highlighting the selected city; `query` in `WeatherBoard` derived from `selectedCity` instead of separate state; removed redundant `error`/`isLoading` state from `App.tsx` (now handled inside `WeatherBoard` via `ErrorToast` and `Loader`).
+- **Options considered:** Keep Loader/ErrorToast in App.tsx vs move into WeatherBoard; keep separate query state vs derive from selectedCity; use Wrapper vs plain div.
+- **Decision & justification:** Student moved Loader and ErrorToast into WeatherBoard to keep board self-contained and allow future per-board layout control; derived query from selectedCity to eliminate redundant state; used Wrapper component for reusable layout composition.
+- **Concepts explained:** Component composition with Wrapper, lifting derived state, keeping board layout encapsulated.
+- **TODO:** Consider adding tests for Wrapper and WeatherCard error state if time permits.

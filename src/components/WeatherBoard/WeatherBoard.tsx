@@ -17,6 +17,7 @@ import SavedLocations from './SavedLocations/SavedLocations';
 import WeatherCard from './WeatherCard/WeatherCard';
 
 import { useSavedLocations } from '../../hooks/useSavedLocations';
+import { Wrapper } from '../Wrapper/Wrapper';
 import styles from './style.module.css';
 
 type PropsType = {
@@ -63,11 +64,13 @@ export default function WeatherBoard({ cities, units }: PropsType) {
   return (
     <div className={styles.weatherBoard}>
       <CityList list={cities} onSelect={setSelectedCity} selectedId={Number(selectedCity?.id)} />
-      {weather && selectedCity && (
-        <WeatherCard city={selectedCity} weather={weather}>
-          <Button onClick={handleSave}>Save</Button>
-        </WeatherCard>
-      )}
+      <Wrapper className={styles.weatherSlot}>
+        {weather && selectedCity && (
+          <WeatherCard city={selectedCity} weather={weather}>
+            <Button onClick={handleSave}>Save</Button>
+          </WeatherCard>
+        )}
+      </Wrapper>
       <SavedLocations
         locations={savedLocations}
         onRemove={removeLocation}
