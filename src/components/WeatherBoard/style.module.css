@@ -1,0 +1,10 @@
+.weatherBoard {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.weatherSlot {
+  width: 100%;
+  min-height: 24rem;
+}

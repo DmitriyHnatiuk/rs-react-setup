@@ -1,0 +1,18 @@
+.errorBoundary {
+  text-align: center;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--error-bg);
+  color: var(--error-text);
+  margin: 1rem;
+  padding: 1rem;
+}
+
+.errorBoundary h2 {
+  margin-top: 0;
+}
+
+.errorBoundary p {
+  margin: 0.5rem 0 0;
+  font-size: 1.3rem;
+}

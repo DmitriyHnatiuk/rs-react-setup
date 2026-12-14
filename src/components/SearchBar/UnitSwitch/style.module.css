@@ -1,0 +1,51 @@
+.unitSwitch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.unitLabel {
+  transition:
+    color 0.2s,
+    transform 0.2s,
+    font-weight 0.2s;
+}
+
+.active {
+  color: var(--accent);
+  font-weight: 700;
+  transform: scale(1.2);
+}
+
+.switchInput {
+  appearance: none;
+  position: relative;
+  width: 4.4rem;
+  height: 2.4rem;
+  background-color: var(--border-color);
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.switchInput::before {
+  content: '';
+  position: absolute;
+  top: 0.3rem;
+  left: 0.3rem;
+  width: 1.8rem;
+  height: 1.8rem;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.switchInput:checked {
+  background-color: var(--accent);
+}
+
+.switchInput:checked::before {
+  transform: translateX(2rem);
+}
