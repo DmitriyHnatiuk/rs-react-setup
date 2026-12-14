@@ -37,7 +37,7 @@ function createSavedLocation({
   return {
     id: String(city.id),
     name: city.name,
-    country: city.country,
+    country: city.country ?? '',
     latitude: city.latitude,
     longitude: city.longitude,
     units,

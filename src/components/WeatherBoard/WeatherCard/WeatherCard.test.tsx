@@ -30,7 +30,7 @@ describe('WeatherCard', () => {
     expect(screen.getByText('Italy')).toBeInTheDocument();
     expect(screen.getByText('19')).toBeInTheDocument();
     expect(screen.getByText('°C')).toBeInTheDocument();
-    expect(screen.getByText(/Updated:/)).toBeInTheDocument();
+    expect(screen.getByText(/Updated:/u)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Save' })).toBeInTheDocument();
   });
 });

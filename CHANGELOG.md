@@ -182,4 +182,36 @@
 - **Options considered:** Test unknown action type vs skip due to TypeScript strictness; test each action in separate `describe` blocks vs single describe.
 - **Decision & justification:** Student skipped unknown-action test because `SavedLocationAction` is a strict union — passing an untyped action would require `as any`/`ts-ignore`, which is prohibited; default state passthrough is covered by reducer logic `handler ? handler(state, action) : state`.
 - **Concepts explained:** Reducer purity, testing pure state transitions without React, TypeScript strict action typing.
-- **TODO:** Write `useSavedLocations.test.ts` with mocked `getWeather`, then re-run coverage.
+- **TODO:** Write `useCitySearch.test.ts` and `useWeather.test.ts` with mocked network; re-run coverage to reach ≥80% statements.
+
+## 2026-12-11 — Coverage checkpoint: 65.32% statements, 56.75% branches
+
+- **Did:** Added `useSavedLocations.test.ts` with 6 tests covering add, duplicate prevention, remove, refetch success/error, and localStorage sync. All 25 tests across 9 files pass. Coverage increased from 56.28% to 65.32% statements, 52.25% → 56.75% branches. Still below Feature 8 threshold (≥80% statements).
+- **Options considered:** Test `useCitySearch` vs `useWeather` vs `WeatherBoard` vs `SearchBar`.
+- **Decision & justification:** Student prioritizes `useCitySearch` and `useWeather` because they contain fetch lifecycle (`useEffect`, `AbortController`, loading/error states) not covered by any current test.
+- **Concepts explained:** Coverage gap analysis, testing hooks with mocked network via `vi.mock`.
+- **TODO:** Write `useCitySearch.test.ts` and `useWeather.test.ts` with mocked `apiClient`/`getWeather`; re-run coverage.
+
+## 2026-12-11 — Coverage threshold met: 80.4% statements, 64.86% branches
+
+- **Did:** Added `useCitySearch.test.ts` (3 tests: empty query skip, successful fetch, error + `clearError`) and `useWeather.test.ts` (3 tests: null query skip, successful fetch by coordinates, error + `clearError`). All 28 tests across 11 test files pass. Coverage reached 80.4% statements, 64.86% branches, 83.11% functions, 80% lines — meeting Feature 8 requirements (≥80% statements, ≥50% branches/functions).
+- **Options considered:** Stop at current coverage vs add more tests for `WeatherBoard`, `SearchBar`, `ErrorBoundary`.
+- **Decision & justification:** Student decided current coverage meets the task threshold; remaining untested files (`SearchBar`, `WeatherBoard`, `ErrorBoundary`) are lower priority since hooks and reducers carry the core logic.
+- **Concepts explained:** Global coverage thresholds vs per-file coverage, prioritizing core logic tests, resolving `vi.mock()` paths relative to the test file rather than the hook, pairing `await waitFor()` for async promises with synchronous `act()` (without unnecessary `async`) for synchronous state resets like `clearError()`, and consolidating related scenarios into compact tests to cover branches without boilerplate.
+- **TODO:** Commit all test files, run `pnpm lint` and `pnpm exec tsc --noEmit` to verify no regressions.
+
+## 2026-12-11 — Unit tests for `weatherApi` helpers
+
+- **Did:** Added `src/helpers/test/weatherApi.test.ts` with 3 tests covering `searchLocations` (encoded geo URL), `mapWeatherResponse` (field mapping + throw on missing `current`), and `getWeather` (lat/lon/tempUnit params passed to `apiClient`, result mapped). `apiClient` mocked via `vi.mock`. All 31 tests across 12 test files pass. Coverage increased to 85.42% statements, 68.46% branches, 87.01% functions, 85.71% lines — well above Feature 8 thresholds.
+- **Options considered:** Mock `fetch` globally vs mock `apiClient` directly; test `mapWeatherResponse` in isolation vs only through `getWeather`.
+- **Decision & justification:** Student mocked `apiClient` directly for cleaner isolation of `weatherApi` functions; tested `mapWeatherResponse` separately as a pure function with both success and throw paths.
+- **Concepts explained:** Mocking internal module dependencies vs external fetch, testing pure mapping functions, verifying exact endpoint URL construction with encoded query and `URLSearchParams` serialization.
+- **TODO:** Run `pnpm lint` and `pnpm exec tsc --noEmit` to verify no regressions before commit.
+
+## 2026-12-11 — Unit tests for `SearchBar` component
+
+- **Did:** Added `src/components/SearchBar/SearchBar.test.tsx` with 2 tests covering empty-submit error (error shown, `onSearch` not called) and valid submit (`onSearch` called with `{ query, unit }`). All 33 tests across 13 test files pass. Coverage reached 88.44% statements, 71.68% branches, 89.61% functions, 88.57% lines — all Feature 8 thresholds exceeded.
+- **Options considered:** Test via `fireEvent` vs `userEvent`; test `UnitSwitch` interaction vs keep `SearchBar` tests focused on submit flow.
+- **Decision & justification:** Student used `fireEvent` for simplicity and consistency with existing component tests; kept `SearchBar` tests focused on submit/validation flow without testing `UnitSwitch` in isolation (it has its own coverage via other tests if needed).
+- **Concepts explained:** Testing controlled form input and submit handler, asserting user-visible error messages, verifying prop callbacks with `vi.fn()`.
+- **TODO:** Commit all test files + CHANGELOG.md; run `pnpm build` as final sanity check if needed.
