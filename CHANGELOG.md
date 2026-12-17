@@ -22,4 +22,12 @@
 - **Options considered:** Folder name `src/components/` vs `src/ui/`; which components to build first (Loader, Button, ErrorBanner).
 - **Decision & justification:** Reusable components avoid duplicating loading states, button styles, and error UI across pages; keeps the app consistent and easier to maintain.
 - **Concepts explained:** Component composition, props drilling vs shared UI folder.
-- **TODO:** Create shared components folder (`src/components/`), implement Loader/Button/ErrorBanner (reused from previous assignment with modifications), create navigation component, main layout skeleton, About and Error pages; do not connect to pages yet; skip API requests for now. Then add data loaders with Rick & Morty API.
+- **DONE:** Created `src/components/` with `Loader`, `Button`, `ErrorBanner`, `Header` components (reused from previous assignment with modifications), `src/styles/` with reset/variables/styles, connected `Header` to `AppLayout`, fixed cyclic import in `ErrorBanner` (direct import from `../Button/Button`), fixed `conner` → `corner` variant typo. Tests added for each component. Not yet connected to pages; API requests skipped for now.
+
+## 2025-06-17 — UI components: shared Loader, Button, ErrorBanner, Header implemented
+
+- **Did:** Committed shared UI components and global styles (commit 8807ac3).
+- **Options considered:** Folder name `src/components/` vs `src/ui/`; which components to build first.
+- **Decision & justification:** Reusable components avoid duplicating loading states, button styles, and error UI across pages; keeps the app consistent and easier to maintain.
+- **Concepts explained:** Component composition, CSS modules, cyclic import avoidance.
+- **TODO:** Connect components to pages (Loader in CharactersPage/CharacterDetail, ErrorBanner in ErrorPage), add data loaders with Rick & Morty API, wire `useSearchParams` for page/search in URL.
