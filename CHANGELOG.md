@@ -14,4 +14,12 @@
 - **Options considered:** Data mode (`createBrowserRouter` + `RouterProvider` + loaders) vs Declarative mode (`BrowserRouter` + `<Routes>` + data fetching inside components). Reading pointed to: `docs/router.md` → _Getting Started_ and the data-router links.
 - **Decision & justification:** Data mode — allows loading data at route level before/parallel with render, avoiding fetch waterfalls and useEffect fetching after render; provides convenient forms (action/Form), built-in route error handling, and data/params validation at the routing level while keeping route configuration separate from `App`.
 - **Concepts explained:** Data mode vs declarative mode trade-offs; where loading/error state lives (router vs component).
-- **TODO:** Install `react-router-dom@latest` (v7.18.8), set up `createBrowserRouter` + `RouterProvider` with nested layout (`Outlet`).
+- **DONE:** Installed `react-router-dom@7.18.8`; configured `createBrowserRouter` + `RouterProvider` in `src/routes/routes.tsx`; root layout `AppLayout` with `<Outlet />`; base routes: `/` (characters), `/characters/:id` (detail), `/about`, `*` (404 via `errorElement`); `CharactersPage` with `<Outlet />` for inline detail view; `CharacterDetail` with stub loader; updated smoke tests; added `docs/ui-blueprint.txt`.
+
+## 2025-06-17 — UI components: shared Loader, Button, ErrorBanner planned
+
+- **Did:** Decided to extract reusable UI components (Loader, Button, ErrorBanner/toast) into a shared folder before implementing data loaders.
+- **Options considered:** Folder name `src/components/` vs `src/ui/`; which components to build first (Loader, Button, ErrorBanner).
+- **Decision & justification:** Reusable components avoid duplicating loading states, button styles, and error UI across pages; keeps the app consistent and easier to maintain.
+- **Concepts explained:** Component composition, props drilling vs shared UI folder.
+- **TODO:** Create shared components folder (`src/components/`), implement Loader/Button/ErrorBanner (reused from previous assignment with modifications), create navigation component, main layout skeleton, About and Error pages; do not connect to pages yet; skip API requests for now. Then add data loaders with Rick & Morty API.

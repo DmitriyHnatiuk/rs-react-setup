@@ -1,0 +1,53 @@
+.loaderWrapper {
+  margin: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+  pointer-events: none;
+
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.15s ease,
+    visibility 0.15s ease;
+}
+
+.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.loader {
+  display: inline-block;
+  border-style: solid;
+  border-color: var(--loader-track);
+  border-top-color: var(--loader-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+.sm {
+  width: 1.25rem;
+  height: 1.25rem;
+  border-width: 2px;
+}
+
+.md {
+  width: 3.5rem;
+  height: 3.5rem;
+  border-width: 3px;
+}
+
+.lg {
+  width: 4.5rem;
+  height: 4.5rem;
+  border-width: 4px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
