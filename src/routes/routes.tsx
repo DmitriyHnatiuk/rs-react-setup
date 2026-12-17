@@ -1,12 +1,14 @@
-import { createBrowserRouter, type RouteObject } from 'react-router-dom';
+import { createBrowserRouter, redirect, type RouteObject } from 'react-router-dom';
+
+import { characterDetailLoader, charactersLoader } from '../loaders';
 
 import AboutPage from '../pages/AboutPage/AboutPage';
 import AppLayout from '../pages/AppLayout';
-import CharacterDetail, {
-  loader as CharacterDetailLoader,
-} from '../pages/CharactersPage/CharacterDetail/CharacterDetail';
+import CharacterDetail from '../pages/CharactersPage/CharacterDetail/CharacterDetail';
 import CharactersPage from '../pages/CharactersPage/CharactersPage';
 import ErrorPage from '../pages/Error/ErrorPage';
+
+export const ROUTERS = Object.freeze({ CHARACTERS: 'characters', ABOUT: 'about' });
 
 export const routers: RouteObject[] = [
   {
@@ -15,20 +17,21 @@ export const routers: RouteObject[] = [
     children: [
       {
         index: true,
-        Component: CharactersPage,
+        loader: () => redirect(ROUTERS.CHARACTERS),
       },
       {
-        path: 'characters',
+        path: ROUTERS.CHARACTERS,
         Component: CharactersPage,
+        loader: charactersLoader,
         children: [
           {
             path: ':id',
             Component: CharacterDetail,
-            loader: CharacterDetailLoader,
+            loader: characterDetailLoader,
           },
         ],
       },
-      { path: 'about', Component: AboutPage },
+      { path: ROUTERS.ABOUT, Component: AboutPage },
     ],
   },
 ];

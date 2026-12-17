@@ -5,7 +5,3 @@ export default function CharacterDetail() {
     </div>
   );
 }
-
-export function loader() {
-  return {};
-}

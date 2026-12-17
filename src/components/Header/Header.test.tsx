@@ -12,7 +12,7 @@ describe('Header', () => {
     );
 
     expect(screen.getByRole('link', { name: /rick & morty/iu })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('link', { name: 'Characters' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'Characters' })).toHaveAttribute('href', '/characters');
     expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute('href', '/about');
   });
 

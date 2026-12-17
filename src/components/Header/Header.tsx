@@ -1,5 +1,6 @@
 import { Link, NavLink } from 'react-router-dom';
 
+import { ROUTERS } from '../../routes/routes';
 import styles from './Header.module.css';
 
 const getLinkClass = ({ isActive }: { isActive: boolean }) =>
@@ -16,10 +17,10 @@ export function Header() {
         </Link>
 
         <nav className={styles.nav} aria-label="Main navigation">
-          <NavLink to="/" end className={getLinkClass}>
+          <NavLink to={ROUTERS.CHARACTERS} end className={getLinkClass}>
             Characters
           </NavLink>
-          <NavLink to="/about" className={getLinkClass}>
+          <NavLink to={ROUTERS.ABOUT} className={getLinkClass}>
             About
           </NavLink>
         </nav>

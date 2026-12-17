@@ -39,3 +39,19 @@
 - **Decision & justification:** About page needs author info and course link per Feature 6; 404 page needs clear message and back link per Feature 7. Reusing shared components (Badge, PageCard, Footer) keeps UI consistent.
 - **Concepts explained:** Page composition with shared UI components, accessible error messaging, course link requirement.
 - **TODO:** Connect Loader/ErrorBanner to CharactersPage/CharacterDetail, add data loaders with Rick & Morty API, wire `useSearchParams` for page/search in URL.
+
+## 2025-06-17 — Data fetching: route loaders (React Router data mode)
+
+- **Did:** Decided to use route loaders for data fetching so data loads before component render.
+- **Options considered:** Route loaders (React Router data mode) vs component-level fetching (`useEffect` + `fetch` inside component) vs separate API layer.
+- **Decision & justification:** Route loaders ensure data is available before the component renders, avoiding loading states and fetch waterfalls inside components; fits the Data mode we already chose with `createBrowserRouter`.
+- **Concepts explained:** React Router `loader` API, `useLoaderData` hook, data loading before render vs after render.
+- **TODO:** Implement `CharactersPage` loader (list + pagination + search), `CharacterDetail` loader (single character by id), wire `useSearchParams` for page/search in URL.
+
+## 2025-06-18 — Data layer: API + route loaders implemented
+
+- **Did:** Created `src/api/appApi.ts` (`fetchCharacters`, `fetchCharacter` with `AbortSignal`), `src/types/types.ts` (`Character`, `CharactersResponse` types), `src/helpers/variables.ts` (API URL), `src/loaders/` with `charactersLoader` (reads `page`/`search` from URL, validates page) and `characterDetailLoader` (reads `params.id`), connected to `routes.tsx` routes (`/` → redirect to `/characters`, `/characters` → `CharactersPage` + loader, `/characters/:id` → `CharacterDetail` + loader). Unit tests for loaders added.
+- **Options considered:** API folder name `src/api/` vs `src/services/`; loader reading `page`/`search` from `request.url` vs `url` argument.
+- **Decision & justification:** Separate API layer keeps fetching logic out of routes and components; route loaders load data before render, fitting the Data mode we already chose.
+- **Concepts explained:** React Router `loader` + `useLoaderData`, `AbortSignal` for request cancellation, URLSearchParams for pagination/search in URL.
+- **TODO:** Connect `useLoaderData` to `CharactersPage` and `CharacterDetail` components, wire search/page URL sync, add Loader component to pages while data fetches.
