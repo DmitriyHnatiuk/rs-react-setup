@@ -30,4 +30,12 @@
 - **Options considered:** Folder name `src/components/` vs `src/ui/`; which components to build first.
 - **Decision & justification:** Reusable components avoid duplicating loading states, button styles, and error UI across pages; keeps the app consistent and easier to maintain.
 - **Concepts explained:** Component composition, CSS modules, cyclic import avoidance.
-- **TODO:** Connect components to pages (Loader in CharactersPage/CharacterDetail, ErrorBanner in ErrorPage), add data loaders with Rick & Morty API, wire `useSearchParams` for page/search in URL.
+- **DONE:** Created `src/pages/AboutPage/AboutPage.tsx` (author info + RS School React course link), `src/pages/Error/ErrorPage.tsx` (error message + Back link), `src/components/Footer/`, `src/components/Badge/`, `src/components/PageCard/` components. Connected Footer and Page styles to AppLayout. Tests added for AboutPage and ErrorPage. Routes updated: `ErrorPage` imported from `../pages/Error/ErrorPage`.
+
+## 2025-06-17 — Pages: AboutPage ErrorPage Footer Badge PageCard implemented
+
+- **Did:** Committed About page (author + course link), 404 page (error message + Back link), Footer, Badge, PageCard components with styles and tests.
+- **Options considered:** Component structure for About/Error pages; whether to reuse ErrorBanner in ErrorPage (decided: custom ErrorPage layout with PageCard instead).
+- **Decision & justification:** About page needs author info and course link per Feature 6; 404 page needs clear message and back link per Feature 7. Reusing shared components (Badge, PageCard, Footer) keeps UI consistent.
+- **Concepts explained:** Page composition with shared UI components, accessible error messaging, course link requirement.
+- **TODO:** Connect Loader/ErrorBanner to CharactersPage/CharacterDetail, add data loaders with Rick & Morty API, wire `useSearchParams` for page/search in URL.

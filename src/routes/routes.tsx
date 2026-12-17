@@ -6,7 +6,7 @@ import CharacterDetail, {
   loader as CharacterDetailLoader,
 } from '../pages/CharactersPage/CharacterDetail/CharacterDetail';
 import CharactersPage from '../pages/CharactersPage/CharactersPage';
-import ErrorPage from '../pages/Error/Error';
+import ErrorPage from '../pages/Error/ErrorPage';
 
 export const routers: RouteObject[] = [
   {

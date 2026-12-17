@@ -1,0 +1,18 @@
+.card {
+  width: 100%;
+  background-color: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.default {
+  border-color: var(--border-color);
+}
+
+.error {
+  border-color: color-mix(in srgb, var(--error) 45%, var(--border-color));
+}

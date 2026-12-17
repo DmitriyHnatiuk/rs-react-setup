@@ -20,7 +20,7 @@ describe('App', () => {
     });
 
     render(<RouterProvider router={router} />);
-    expect(screen.getByText(/about page/iu)).toBeInTheDocument();
+    expect(screen.getByText(/about project/iu)).toBeInTheDocument();
   });
 
   it('renders the starting heading', async () => {
