@@ -1,0 +1,72 @@
+/characters
++------------------------------------------------------------------+
+|  Header: [Logo / Rick & Morty]   Navbar: [Characters]  [About]   |
++------------------------------------------------------------------+
+|  CharactersPage:                                                 |
+|                                                                  |
+|  SearchBar: [ Search by name...         ]  Button: [Search]      |
+|                                                                  |
+|  CharactersList:                                                 |
+|  +---------------+  +---------------+  +---------------+         |
+|  | CharacterCard |  | CharacterCard |  | CharacterCard |         |
+|  | [Photo]       |  | [Photo]       |  | [Photo]       |         |
+|  | Rick Sanchez  |  | Morty Smith   |  | Summer Smith  |         |
+|  | Alive • Human |  | Alive • Human |  | Alive • Human |         |
+|  +---------------+  +---------------+  +---------------+         |
+|                                                                  |
+|  Pagination:    [ < ]  1  2  3  ...  42  [ > ]                   |
+|                                                                  |
++------------------------------------------------------------------+
+|  Footer: API attribution / Copyright                             |
++------------------------------------------------------------------+
+
+/characters/:id
++------------------------------------------------------------------+
+|  Header: [Logo / Rick & Morty]   Navbar: [Characters]  [About]   |
++------------------------------------------------------------------+
+|  CharactersPage:                     |  Outlet -> CharacterDetail:|
+|                                      |                           |
+|  SearchBar: [ Search... ] [Search]   |  Button: [ X Close ]      |
+|                                      |                           |
+|  CharactersList:                     |  +---------------------+  |
+|  +-------------+  +-------------+    |  |       [Photo]       |  |
+|  |CharacterCard|  |CharacterCard|    |  +---------------------+  |
+|  | Rick        |  | Morty       |    |  Rick Sanchez             |
+|  | [selected]  |  |             |    |  Status: Alive            |
+|  +-------------+  +-------------+    |  Species: Human           |
+|                                      |  Origin: Earth (C-137)    |
+|  +-------------+  +-------------+    |  Location: Citadel        |
+|  |CharacterCard|  |CharacterCard|    |                           |
+|  | Summer      |  | Beth        |    |                           |
+|  +-------------+  +-------------+    |                           |
+|                                      |                           |
+|  Pagination: [ < ] 1 2 ... [ > ]     |                           |
++--------------------------------------+---------------------------+
+|  Footer: API attribution / Copyright                             |
++------------------------------------------------------------------+
+
+/about
++------------------------------------------------------------------+
+|  Header: [Logo / Rick & Morty]   Navbar: [Characters]  [About]   |
++------------------------------------------------------------------+
+|  AboutPage:                                                      |
+|                                                                  |
+|  About project                                                   |
+|  SPA overview (React, TS, React Router, Playwright)              |
+|  and link to the Rick and Morty API.                             |
+|                                                                  |
++------------------------------------------------------------------+
+|  Footer: API attribution / Copyright                             |
++------------------------------------------------------------------+
+
+Error
++------------------------------------------------------------------+
+|  ErrorPage:                                                      |
+|                                                                  |
+|                      Status: 404                                 |
+|                   Page not found                                 |
+|             (or message from loader/Error)                       |
+|                                                                  |
+|                Link: [ <- Back to characters ]                   |
+|                                                                  |
++------------------------------------------------------------------+
