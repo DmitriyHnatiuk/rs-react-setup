@@ -5,3 +5,5 @@ export { Footer } from './Footer/Footer';
 export { Header } from './Header/Header';
 export { Loader } from './Loader/Loader';
 export { PageCard } from './PageCard/PageCard';
+export { Pagination } from './Pagination/Pagination';
+export { SearchBar } from './SearchBar/SearchBar';

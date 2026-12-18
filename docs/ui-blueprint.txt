@@ -24,7 +24,7 @@
 +------------------------------------------------------------------+
 |  Header: [Logo / Rick & Morty]   Navbar: [Characters]  [About]   |
 +------------------------------------------------------------------+
-|  CharactersPage:                     |  Outlet -> CharacterDetail:|
+|  CharactersPage:                     | Outlet -> CharacterDetail:|
 |                                      |                           |
 |  SearchBar: [ Search... ] [Search]   |  Button: [ X Close ]      |
 |                                      |                           |
@@ -67,6 +67,6 @@ Error
 |                   Page not found                                 |
 |             (or message from loader/Error)                       |
 |                                                                  |
-|                Link: [ <- Back to characters ]                   |
+|                Link: [ <- Back ]                                 |
 |                                                                  |
 +------------------------------------------------------------------+

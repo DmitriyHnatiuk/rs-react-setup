@@ -55,3 +55,11 @@
 - **Decision & justification:** Separate API layer keeps fetching logic out of routes and components; route loaders load data before render, fitting the Data mode we already chose.
 - **Concepts explained:** React Router `loader` + `useLoaderData`, `AbortSignal` for request cancellation, URLSearchParams for pagination/search in URL.
 - **TODO:** Connect `useLoaderData` to `CharactersPage` and `CharacterDetail` components, wire search/page URL sync, add Loader component to pages while data fetches.
+
+## 2025-06-18 — CharactersPage: SearchBar Pagination connected
+
+- **Did:** Created `src/components/SearchBar/` (search input, `useSearchParams`, Enter + button submit), `src/components/Pagination/` (prev/next, current page badge, `buildLink` helper), `src/helpers/helpers.ts` (`buildLink` for URL with `page` + `name`). Connected `SearchBar` and `Pagination` to `CharactersPage` via `useLoaderData`. `charactersLoader` reads `page` and `search`/`name` from URL, validates page, passes to `fetchCharacters`.
+- **Options considered:** Search param name `name` vs `search` (loader reads both for future compatibility); `buildLink` helper for URL construction.
+- **Decision & justification:** Separate `SearchBar` and `Pagination` components keep `CharactersPage` focused on rendering data; `buildLink` centralizes URL construction so page and search stay synced in URL.
+- **Concepts explained:** `useSearchParams` for reading/writing URL query params, `useLoaderData` for accessing loader data, URL-synced state.
+- **TODO:** Add `Loader` component to pages while data fetches, implement character cards with `PageCard`/`Badge`/image, connect `CharacterDetail` with `useLoaderData`, wire search page reset to 1.
