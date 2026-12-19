@@ -20,7 +20,8 @@ html {
 html,
 body,
 #root {
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
 }
 
 #root {

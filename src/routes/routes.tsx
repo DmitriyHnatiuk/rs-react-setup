@@ -2,9 +2,11 @@ import { createBrowserRouter, redirect, type RouteObject } from 'react-router-do
 
 import { characterDetailLoader, charactersLoader } from '../loaders';
 
+import { shouldRevalidateCharacterDetail } from '../loaders/characterDetailLoader';
 import AboutPage from '../pages/AboutPage/AboutPage';
 import AppLayout from '../pages/AppLayout';
 import CharacterDetail from '../pages/CharactersPage/CharacterDetail/CharacterDetail';
+import { CharacterDetailError } from '../pages/CharactersPage/CharacterDetail/CharacterDetailError';
 import CharactersPage from '../pages/CharactersPage/CharactersPage';
 import ErrorPage from '../pages/Error/ErrorPage';
 
@@ -28,6 +30,8 @@ export const routers: RouteObject[] = [
             path: ':id',
             Component: CharacterDetail,
             loader: characterDetailLoader,
+            shouldRevalidate: shouldRevalidateCharacterDetail,
+            errorElement: <CharacterDetailError />,
           },
         ],
       },

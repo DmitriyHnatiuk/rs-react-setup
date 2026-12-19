@@ -10,6 +10,11 @@
   flex-direction: column;
   width: 100%;
   max-width: 120rem;
+  max-height: 85%;
   margin: 0 auto;
   padding: var(--space-lg) var(--space-md);
+
+  @media (max-height: 780px) {
+    max-height: 80%;
+  }
 }

@@ -1,11 +1,12 @@
-import { Link, isRouteErrorResponse, useRouteError } from 'react-router-dom';
+import { isRouteErrorResponse, useNavigate, useRouteError } from 'react-router-dom';
 
-import { Badge, PageCard } from '../../components';
+import { Badge, Button, PageCard } from '../../components';
 
 import styles from './ErrorPage.module.css';
 
 export default function ErrorPage() {
   const error = useRouteError();
+  const navigate = useNavigate();
 
   const message = isRouteErrorResponse(error)
     ? `${error.status}: ${error.statusText || String(error.data ?? '')}`
@@ -19,9 +20,9 @@ export default function ErrorPage() {
         <Badge variant="error">Error</Badge>
         <h2 className={styles.title}>{message ?? 'Unknown error'}</h2>
         <div className={styles.actions}>
-          <Link to="/" className={styles.primaryLink}>
+          <Button className={styles.primaryLink} onClick={() => navigate(-1)}>
             Back
-          </Link>
+          </Button>
         </div>
       </PageCard>
     </section>

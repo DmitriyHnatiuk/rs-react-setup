@@ -1,17 +1,20 @@
 .loaderWrapper {
-  margin: auto;
   position: absolute;
   top: 50%;
   left: 50%;
-  transform: translate(-50%, -50%);
   z-index: 1000;
+  margin: auto;
   pointer-events: none;
 
   opacity: 0;
   visibility: hidden;
+  transform: translate(-50%, -50%);
   transition:
     opacity 0.15s ease,
     visibility 0.15s ease;
+
+  --loader-track: var(--border-color);
+  --loader-accent: var(--accent);
 }
 
 .visible {
@@ -24,30 +27,40 @@
   border-style: solid;
   border-color: var(--loader-track);
   border-top-color: var(--loader-accent);
-  border-radius: 50%;
+  border-radius: var(--radius-full);
   animation: spin 0.7s linear infinite;
 }
 
 .sm {
-  width: 1.25rem;
-  height: 1.25rem;
-  border-width: 2px;
+  width: var(--space-md);
+  height: var(--space-md);
+  border-width: 0.2rem;
 }
 
 .md {
-  width: 3.5rem;
-  height: 3.5rem;
-  border-width: 3px;
+  width: var(--space-2xl);
+  height: var(--space-2xl);
+  border-width: 0.3rem;
 }
 
 .lg {
-  width: 4.5rem;
-  height: 4.5rem;
-  border-width: 4px;
+  width: 7.2rem;
+  height: 7.2rem;
+  border-width: var(--space-2xs);
 }
 
 @keyframes spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader {
+    animation-duration: 1.8s;
+  }
+
+  .loaderWrapper {
+    transition: none;
   }
 }

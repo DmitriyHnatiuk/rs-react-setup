@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 
 import ErrorPage from './ErrorPage';
@@ -19,12 +19,16 @@ describe('ErrorPage', () => {
           errorElement: <ErrorPage />,
         },
       ],
-      { initialEntries: ['/missing'] },
+      { initialEntries: ['/', '/missing'], initialIndex: 1 },
     );
 
     render(<RouterProvider router={router} />);
 
     expect(await screen.findByRole('heading', { name: /404/iu })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /back/iu })).toHaveAttribute('href', '/');
+    fireEvent.click(screen.getByRole('button', { name: /back/iu }));
+
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/');
+    });
   });
 });

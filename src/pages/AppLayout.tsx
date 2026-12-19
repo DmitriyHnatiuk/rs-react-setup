@@ -1,12 +1,14 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useNavigation } from 'react-router-dom';
 
-import { Footer, Header } from '../components';
+import { Footer, Header, Loader } from '../components';
 
 import '../styles/styles.css';
 
 import styles from './AppLayout.module.css';
 
 export default function AppLayout() {
+  const navigation = useNavigation();
+  const isNavigating = navigation.state !== 'idle';
   return (
     <>
       <Header />
@@ -14,6 +16,7 @@ export default function AppLayout() {
         <Outlet />
       </main>
       <Footer />
+      {isNavigating && <Loader size="lg" />}
     </>
   );
 }

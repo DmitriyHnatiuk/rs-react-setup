@@ -62,4 +62,12 @@
 - **Options considered:** Search param name `name` vs `search` (loader reads both for future compatibility); `buildLink` helper for URL construction.
 - **Decision & justification:** Separate `SearchBar` and `Pagination` components keep `CharactersPage` focused on rendering data; `buildLink` centralizes URL construction so page and search stay synced in URL.
 - **Concepts explained:** `useSearchParams` for reading/writing URL query params, `useLoaderData` for accessing loader data, URL-synced state.
-- **TODO:** Add `Loader` component to pages while data fetches, implement character cards with `PageCard`/`Badge`/image, connect `CharacterDetail` with `useLoaderData`, wire search page reset to 1.
+- **DONE:** Created `src/components/CharacterCard/` (card with image, name, status Badge, species, "More" link), `src/pages/CharactersPage/CharacterDetail/` (detail view via `useLoaderData`, error fallback component, close button keeping query params). Connected `useLoaderData` to `CharactersPage` (renders `CharacterCard` list + `Outlet` for detail when `id` param present) and `CharacterDetail` (displays character info: gender, type, origin, location, episodes). Updated `routes.tsx` — `/characters/:id` renders detail via `Outlet` beside list. `shouldRevalidate` added for detail loader. `Loader` added to `AppLayout` via `useNavigation` (shows during navigation). 404 errors handled by `errorElement: <ErrorPage />` on root route.
+
+## 2025-06-19 — Character cards + CharacterDetail connected
+
+- **Did:** Implemented master-detail via `Outlet` (Feature 4), character cards with images and badges, detail page with full character info, Loader during navigation, 404 error handling.
+- **Options considered:** Detail view as separate page vs inline via `Outlet` (Feature 4 requires `Outlet`); Loader placement per-page vs global in layout.
+- **Decision & justification:** Inline detail via `Outlet` matches Feature 4 (master-detail beside list); global Loader in AppLayout via `useNavigation` covers all route transitions without per-page wiring.
+- **Concepts explained:** React Router `Outlet` for nested layouts, `useLoaderData` in detail component, `useParams` for route params, `shouldRevalidate` for optimizing loader re-execution, `useNavigation` for global loading state.
+- **TODO:** Wire search page reset to 1, E2E tests with Playwright, deploy app and add live link to PR.

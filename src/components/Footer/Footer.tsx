@@ -5,7 +5,9 @@ export function Footer() {
     <footer className={styles.footer}>
       <div className={styles.inner}>
         <p className={styles.copy}>
-          Rick <span className={styles.accent}>&amp;</span> Morty Explorer
+          <a href="https://rickandmortyapi.com/" target="_blank" rel="noreferrer">
+            Rick <span className={styles.accent}>&amp;</span> Morty Explorer
+          </a>
         </p>
 
         <div className={styles.links}>
