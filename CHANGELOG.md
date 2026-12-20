@@ -70,4 +70,20 @@
 - **Options considered:** Detail view as separate page vs inline via `Outlet` (Feature 4 requires `Outlet`); Loader placement per-page vs global in layout.
 - **Decision & justification:** Inline detail via `Outlet` matches Feature 4 (master-detail beside list); global Loader in AppLayout via `useNavigation` covers all route transitions without per-page wiring.
 - **Concepts explained:** React Router `Outlet` for nested layouts, `useLoaderData` in detail component, `useParams` for route params, `shouldRevalidate` for optimizing loader re-execution, `useNavigation` for global loading state.
-- **TODO:** Wire search page reset to 1, E2E tests with Playwright, deploy app and add live link to PR.
+- **TODO:** Wire search page reset to 1, deploy app and add live link to PR.
+
+## 2025-06-20 — E2E: CharactersPage spec + POM class
+
+- **Did:** Created `e2e/characters.spec.ts` (pagination forward/back, search with API mocks via `page.route`), `e2e/pages/CharactersPage.ts` (POM with locators and actions), updated `e2e/example.spec.ts` smoke test to match actual app (`/characters` redirect, heading).
+- **Options considered:** POM classes vs inline selectors; real API vs mocked `page.route`.
+- **Decision & justification:** POM separates locators from test logic; API mocks via `page.route` make tests stable and independent of external network / rate limits.
+- **Concepts explained:** Playwright Page Object Model, `page.route` for API mocking, accessible role-based locators.
+- **TODO:** Add DetailPage/ErrorPage POM classes, specs for detail view, search, 404; wire search page reset to 1; deploy app.
+
+## 2025-06-20 — E2E testing strategy: Page Object Model + API mocks
+
+- **Did:** Decided to use Page Object Model (POM) with `page.route` API mocking for Playwright E2E specs in `e2e/`.
+- **Options considered:** Inline selectors vs POM classes; real API vs mocked responses via `page.route`.
+- **Decision & justification:** POM separates locators from test logic — easier to maintain when UI changes; API mocks via `page.route` guarantee stable, predictable runs without depending on external network or Rick & Morty API rate limits (429).
+- **Concepts explained:** Playwright Page Object Model, `page.route` for request interception and mocking, E2E test isolation from network.
+- **TODO:** Create `e2e/` folder with POM classes and specs for pagination, detail view, search, 404; run against `pnpm build && pnpm preview`.
