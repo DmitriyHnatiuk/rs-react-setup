@@ -1,0 +1,88 @@
+.panels {
+  display: flex;
+  gap: var(--space-lg);
+  flex: 1;
+  min-height: 0;
+  margin-top: var(--space-lg);
+}
+
+.panel {
+  flex: 1 1 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  background: var(--surface-hover);
+  border: 0.1rem solid var(--border-color);
+  border-radius: var(--radius-md);
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+.detailsPanel {
+  flex: 0 0 36rem;
+  max-width: 36rem;
+}
+
+@media (max-width: 38rem) {
+  .detailsPanel {
+    position: absolute;
+    inset: 10rem 0 6rem;
+    z-index: 10;
+    max-width: none;
+    flex: none;
+    background: var(--surface-hover);
+  }
+}
+
+.panel {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+}
+
+.panel::-webkit-scrollbar {
+  width: 0.8rem;
+  height: 0.8rem;
+}
+
+.panel::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: var(--space-xs);
+}
+
+.panel::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border: 0.2rem solid transparent;
+  background-clip: content-box;
+  border-radius: var(--radius-md);
+}
+
+.panel::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  box-shadow: var(--accent-glow);
+}
+
+.list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+
+  li {
+    display: flex;
+    flex: 0 0 22rem;
+
+    @media (max-width: 58rem) {
+      flex: 1;
+      min-width: 100%;
+      justify-content: center;
+    }
+
+    @media (max-width: 38rem) {
+      flex: 1;
+      min-width: 100%;
+    }
+  }
+}
