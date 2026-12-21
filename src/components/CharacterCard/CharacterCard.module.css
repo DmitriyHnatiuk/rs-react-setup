@@ -89,6 +89,7 @@
   font-weight: 600;
 }
 
+.active,
 .more:hover {
   color: var(--on-accent);
   background: var(--accent);

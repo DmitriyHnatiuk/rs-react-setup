@@ -26,7 +26,7 @@ export default function CharactersPage() {
                     name={character.name}
                     species={character.species}
                     status={character.status}
-                    isSelected={false}
+                    isSelected={character.id === Number(id)}
                   />
                 </li>
               ))}

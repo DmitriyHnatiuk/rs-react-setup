@@ -38,7 +38,7 @@ export function CharacterCard({
         </div>
 
         <Link
-          className={styles.more}
+          className={`${styles.more} ${isSelected ? styles.active : ''}`}
           to={`${id}/${location.search}`}
           aria-current={isSelected ? 'page' : undefined}
         >

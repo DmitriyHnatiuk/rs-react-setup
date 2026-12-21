@@ -95,3 +95,10 @@
 - **Decision & justification:** Separate specs per journey improve readability and parallel execution; POM separates locators from logic; API mocks eliminate dependency on external network and Rick & Morty API rate limits (429).
 - **Concepts explained:** Playwright Page Object Model, `page.route` for API mocking, role-based accessible locators, URL-synced state verification.
 - **TODO:** Deploy app (GitHub Pages / Netlify / Vercel) with SPA fallback to `index.html`, add live link to PR description.
+
+## 2025-06-21 — Fix: CharacterCard selected state highlighting
+
+- **Did:** Fixed `CharacterCard` not showing selected state when detail view is open. Changed `isSelected={false}` → `isSelected={character.id === Number(id)}` in `CharactersPage.tsx`, so the card matching the current route `:id` gets highlighted with `styles.selected` / `styles.active` CSS classes. Added `.active` CSS rule alongside `.more:hover` in `CharacterCard.module.css`.
+- **Options considered:** Keep `isSelected={false}` (no visual feedback) vs dynamic selection based on route param.
+- **Decision & justification:** Dynamic `isSelected` gives clear visual feedback which character's detail is open, matching master-detail UX pattern.
+- **Concepts explained:** Route param `useParams` syncing with component UI state, CSS module class composition for active state.
