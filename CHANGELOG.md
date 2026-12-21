@@ -86,4 +86,12 @@
 - **Options considered:** Inline selectors vs POM classes; real API vs mocked responses via `page.route`.
 - **Decision & justification:** POM separates locators from test logic — easier to maintain when UI changes; API mocks via `page.route` guarantee stable, predictable runs without depending on external network or Rick & Morty API rate limits (429).
 - **Concepts explained:** Playwright Page Object Model, `page.route` for request interception and mocking, E2E test isolation from network.
-- **TODO:** Create `e2e/` folder with POM classes and specs for pagination, detail view, search, 404; run against `pnpm build && pnpm preview`.
+- **DONE:** Created `e2e/pagination.spec.ts`, `e2e/search.spec.ts`, `e2e/details.spec.ts`, `e2e/not-found.spec.ts`; POM classes `e2e/pom/Characters.ts`, `e2e/pom/Details.ts`, `e2e/pom/Error.ts`; shared API mocks `e2e/mocks/mockApi.ts` via `page.route`; updated `e2e/example.spec.ts` smoke test. All four Feature 9 scenarios covered: pagination (forward/back, URL `?page=N`), search (filter by name, URL `?search=`), master-detail (open/close via `Outlet`, return to list), 404 (unknown route, back navigation).
+
+## 2025-06-21 — E2E complete: all Feature 9 scenarios implemented
+
+- **Did:** Completed Playwright E2E test suite for Task 2 Feature 9. All four required user journeys covered with dedicated specs and POM classes. API mocked via `page.route` for stable, network-independent runs.
+- **Options considered:** Single spec file vs separate specs per journey; inline selectors vs POM classes; real API vs mocked responses.
+- **Decision & justification:** Separate specs per journey improve readability and parallel execution; POM separates locators from logic; API mocks eliminate dependency on external network and Rick & Morty API rate limits (429).
+- **Concepts explained:** Playwright Page Object Model, `page.route` for API mocking, role-based accessible locators, URL-synced state verification.
+- **TODO:** Deploy app (GitHub Pages / Netlify / Vercel) with SPA fallback to `index.html`, add live link to PR description.
